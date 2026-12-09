@@ -118,3 +118,7 @@ Criterio ajustado: se descarta un nombre si choca con software o servicios del *
 | **Piola** | App de pedidos (España), agencia (Argentina); nada en CCTV ni en Perú | Finalista con reservas |
 
 Pendiente de verificar por el usuario o un abogado: INDECOPI (clases 9, 35 y 42), dominios .pe/.com y redes sociales.
+
+
+## 4. Decisión
+El usuario eligió **Piola** («qué piola» = qué bien hecho). Riesgos residuales: la jerga informal podría no leerse «premium»; existen una app de pedidos «Piola» en España y una agencia «Piola Agency» en Argentina; INDECOPI, dominios y usuarios sin verificar.

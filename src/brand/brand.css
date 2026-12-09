@@ -1,0 +1,118 @@
+/* Piola · animaciones y utilidades de la guía de marca. Solo tokens, ningún color suelto. */
+
+/* La cuerda se dibuja y el nodo se enciende */
+.cord {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: tender var(--duration-escena) var(--ease-asentar) forwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+.node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: encender var(--duration-pausado) var(--ease-rebote) 650ms both;
+}
+@keyframes tender {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes encender {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Entradas al hacer scroll (solo si hay JS; sin JS todo se ve) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--duration-pausado) var(--ease-asentar),
+    transform var(--duration-pausado) var(--ease-asentar);
+  transition-delay: var(--delay, 0ms);
+}
+.js [data-reveal][data-in] {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .cord { stroke-dashoffset: 0; }
+}
+
+/* Aura: degradado vivo y lento, solo detrás del héroe */
+.aura {
+  background: var(--gradient-aura);
+  background-size: 140% 140%;
+  animation: respirar 14s var(--ease-mover) infinite alternate;
+}
+@keyframes respirar {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+
+@layer components {
+/* Botones de la guía */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-inline: 1.1rem;
+  border-radius: var(--radius-md);
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    transform var(--duration-instante) var(--ease-asentar),
+    background-color var(--duration-rapido) var(--ease-asentar),
+    box-shadow var(--duration-base) var(--ease-asentar);
+}
+.btn:active { transform: translateY(1px) scale(0.985); }
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 2px solid var(--primary-edge);
+  box-shadow: 0 3px 0 var(--primary-edge), var(--shadow-2);
+}
+.btn-primary:hover { background: var(--primary-hover); box-shadow: 0 5px 0 var(--primary-edge), var(--shadow-3); transform: translateY(-1px); }
+.btn-primary:active { box-shadow: 0 1px 0 var(--primary-edge), var(--shadow-1); transform: translateY(2px); }
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border-strong);
+}
+.btn-ghost:hover { background: var(--surface-2); }
+
+/* Tarjeta base */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2), var(--shadow-edge);
+}
+
+/* Nav flotante: un píldora de vidrio */
+.nav-scroll { scrollbar-width: none; }
+.nav-scroll::-webkit-scrollbar { display: none; }
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 0.85rem;
+  border-radius: 999px;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: background-color var(--duration-rapido) var(--ease-asentar), color var(--duration-rapido) var(--ease-asentar);
+}
+.nav-link:hover { color: var(--text); background: var(--surface-2); }
+.nav-link[aria-current="true"] { background: var(--surface-inverse); color: var(--text-inverse); }
+
+}
+
+/* Salto al contenido */
+.skip {
+  position: fixed; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--surface-inverse); color: var(--text-inverse);
+  padding: 0.75rem 1rem; border-radius: var(--radius-sm);
+  transition: top var(--duration-rapido) var(--ease-asentar);
+}
+.skip:focus { top: 1rem; }

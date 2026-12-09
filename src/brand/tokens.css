@@ -1,0 +1,367 @@
+/* ==========================================================================
+   Piola · tokens de marca
+   Única fuente de verdad del color, la tipografía, las formas y el movimiento.
+   Los componentes usan SOLO los tokens semánticos (bg, text, primary…).
+   Los primitivos (tinta, mar, limón…) viven aquí y en ningún otro lado.
+   ========================================================================== */
+@import "tailwindcss";
+
+/* ---------- 1. Primitivos ---------- */
+/* "static": Tailwind emite TODOS los tokens aunque ninguna utilidad los use (la guía de marca los muestra). */
+@theme static {
+  /* tinta · verde petróleo profundo: confianza técnica */
+  --color-tinta-950: #061719;
+  --color-tinta-900: #0c2b2d;
+  --color-tinta-800: #153b3e;
+  --color-tinta-700: #214f52;
+  --color-tinta-600: #2f6568;
+  --color-tinta-500: #4a8082;
+  --color-tinta-400: #7ba4a5;
+  --color-tinta-300: #a9c6c5;
+  --color-tinta-200: #cfe0df;
+  --color-tinta-100: #e6f0ef;
+
+  /* mar · turquesa de señal: conexión activa */
+  --color-mar-900: #053836;
+  --color-mar-800: #07504f;
+  --color-mar-700: #0a6663;
+  --color-mar-600: #0e7f7b;
+  --color-mar-500: #13a39c;
+  --color-mar-400: #3dc2b8;
+  --color-mar-300: #7bdcd2;
+  --color-mar-200: #b4ede6;
+  --color-mar-100: #ddf8f4;
+
+  /* limón · amarillo verdoso de chaleco reflectivo: lo que hay que ver */
+  --color-limon-700: #566d00;
+  --color-limon-600: #7e9e00;
+  --color-limon-500: #c8f031;
+  --color-limon-400: #d8f65f;
+  --color-limon-300: #e6fa93;
+  --color-limon-200: #f1fcc4;
+  --color-limon-100: #f8fee3;
+
+  /* papel · blanco cálido de plano impreso */
+  --color-papel-50: #fcfbf7;
+  --color-papel-100: #f6f4ec;
+  --color-papel-200: #ece9dd;
+  --color-papel-300: #dcd8c7;
+  --color-papel-400: #bdb8a3;
+  --color-papel-500: #8e8a75;
+  --color-papel-600: #6b6856;
+
+  /* ají · naranja de aviso: algo vence pronto */
+  --color-aji-900: #3b2406;
+  --color-aji-700: #9a4f00;
+  --color-aji-600: #c06a00;
+  --color-aji-500: #e8890c;
+  --color-aji-300: #f7c46b;
+  --color-aji-100: #fdebc9;
+
+  /* coral · rojo cálido: error o peligro (nunca para decorar) */
+  --color-coral-900: #3a1411;
+  --color-coral-700: #a8231b;
+  --color-coral-600: #c8372d;
+  --color-coral-500: #e1594b;
+  --color-coral-300: #ff9d90;
+  --color-coral-100: #fbe0dc;
+
+  /* selva · verde de listo: terminó bien */
+  --color-selva-900: #12331f;
+  --color-selva-700: #1a6b3c;
+  --color-selva-600: #218048;
+  --color-selva-500: #2fa35e;
+  --color-selva-300: #8be0ab;
+  --color-selva-100: #d9f2e2;
+
+  /* ---------- 2. Tipografía ---------- */
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.2rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.35rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625rem;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.8rem;
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-h3--line-height: 1.3;
+  --text-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --text-h2--line-height: 1.12;
+  --text-h1: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+  --text-h1--line-height: 1.04;
+  --text-display: clamp(3rem, 1.6rem + 6.2vw, 7rem);
+  --text-display--line-height: 0.96;
+
+  /* ---------- 3. Formas ---------- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* ---------- 4. Sombras en capas (suaves, teñidas de tinta) ---------- */
+  --shadow-1: 0 1px 1px rgb(6 23 25 / 0.05), 0 1px 3px rgb(6 23 25 / 0.08);
+  --shadow-2: 0 1px 1px rgb(6 23 25 / 0.04), 0 3px 6px rgb(6 23 25 / 0.06),
+    0 10px 20px rgb(6 23 25 / 0.07);
+  --shadow-3: 0 1px 1px rgb(6 23 25 / 0.04), 0 4px 8px rgb(6 23 25 / 0.05),
+    0 12px 24px rgb(6 23 25 / 0.07), 0 28px 56px rgb(6 23 25 / 0.1);
+  --shadow-4: 0 1px 2px rgb(6 23 25 / 0.05), 0 6px 12px rgb(6 23 25 / 0.05),
+    0 18px 36px rgb(6 23 25 / 0.08), 0 40px 80px rgb(6 23 25 / 0.12),
+    0 80px 140px rgb(6 23 25 / 0.1);
+  --shadow-glow: 0 0 0 1px rgb(200 240 49 / 0.55), 0 6px 24px rgb(200 240 49 / 0.3),
+    0 18px 48px rgb(19 163 156 / 0.18);
+
+  /* ---------- 5. Movimiento ---------- */
+  --ease-asentar: cubic-bezier(0.16, 1, 0.3, 1); /* entrar: llega rápido y se acomoda */
+  --ease-salir: cubic-bezier(0.7, 0, 0.84, 0); /* salir: arranca despacio y se va */
+  --ease-mover: cubic-bezier(0.65, 0, 0.35, 1); /* cambiar de lugar */
+  --ease-rebote: cubic-bezier(0.34, 1.56, 0.64, 1); /* confirmar: un rebote corto */
+  --duration-instante: 90ms;
+  --duration-rapido: 160ms;
+  --duration-base: 240ms;
+  --duration-pausado: 420ms;
+  --duration-escena: 700ms;
+}
+
+/* ---------- 6. Semánticos · modo claro (por defecto) ---------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: var(--color-papel-100);
+  --surface: var(--color-papel-50);
+  --surface-2: var(--color-papel-200);
+  --surface-inverse: var(--color-tinta-900);
+
+  --text: var(--color-tinta-900);
+  --text-muted: var(--color-tinta-600);
+  --text-inverse: var(--color-papel-100);
+
+  --border: var(--color-papel-300);
+  --border-strong: var(--color-papel-600);
+
+  --primary: var(--color-limon-500);
+  --primary-hover: var(--color-limon-400);
+  --primary-edge: var(--color-tinta-900);
+  --on-primary: var(--color-tinta-900);
+
+  --accent: var(--color-mar-700);
+  --accent-soft: var(--color-mar-100);
+  --on-accent-soft: var(--color-mar-800);
+
+  --focus: var(--color-mar-700);
+
+  --success: var(--color-selva-700);
+  --success-soft: var(--color-selva-100);
+  --warning: var(--color-aji-700);
+  --warning-soft: var(--color-aji-100);
+  --danger: var(--color-coral-700);
+  --danger-soft: var(--color-coral-100);
+
+  /* degradados con propósito */
+  --gradient-senal: linear-gradient(135deg, var(--color-limon-500) 0%, var(--color-mar-400) 100%); /* algo está conectado o activo */
+  --gradient-marea: linear-gradient(160deg, var(--color-tinta-900) 0%, var(--color-mar-800) 100%); /* superficies de marca, profundidad */
+  --gradient-ocaso: linear-gradient(135deg, var(--color-aji-300) 0%, var(--color-coral-500) 100%); /* algo está por vencer */
+  --gradient-aura: radial-gradient(60% 60% at 30% 30%, rgb(200 240 49 / 0.35), transparent 70%),
+    radial-gradient(55% 55% at 75% 65%, rgb(19 163 156 / 0.28), transparent 70%);
+
+  --glass-bg: rgb(252 251 247 / 0.72);
+  --glass-border: rgb(12 43 45 / 0.1);
+  --shadow-edge: inset 0 1px 0 rgb(255 255 255 / 0.7);
+
+  --pattern-cordel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='28' viewBox='0 0 72 28'%3E%3Cpath d='M0 14C12 2 24 2 36 14S60 26 72 14' fill='none' stroke='%230c2b2d' stroke-opacity='.09' stroke-width='1.5'/%3E%3C/svg%3E");
+  --pattern-nodos: radial-gradient(circle at 1px 1px, rgb(12 43 45 / 0.2) 1.1px, transparent 1.4px);
+}
+
+/* ---------- 7. Semánticos · modo oscuro ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: var(--color-tinta-950);
+  --surface: var(--color-tinta-900);
+  --surface-2: var(--color-tinta-800);
+  --surface-inverse: var(--color-papel-100);
+
+  --text: var(--color-papel-100);
+  --text-muted: var(--color-tinta-300);
+  --text-inverse: var(--color-tinta-900);
+
+  --border: var(--color-tinta-700);
+  --border-strong: var(--color-tinta-400);
+
+  --primary: var(--color-limon-500);
+  --primary-hover: var(--color-limon-400);
+  --primary-edge: var(--color-limon-500);
+  --on-primary: var(--color-tinta-900);
+
+  --accent: var(--color-mar-300);
+  --accent-soft: var(--color-mar-900);
+  --on-accent-soft: var(--color-mar-200);
+
+  --focus: var(--color-limon-400);
+
+  --success: var(--color-selva-300);
+  --success-soft: var(--color-selva-900);
+  --warning: var(--color-aji-300);
+  --warning-soft: var(--color-aji-900);
+  --danger: var(--color-coral-300);
+  --danger-soft: var(--color-coral-900);
+
+  --glass-bg: rgb(12 43 45 / 0.62);
+  --gradient-aura: radial-gradient(60% 60% at 30% 30%, rgb(19 163 156 / 0.3), transparent 70%),
+    radial-gradient(55% 55% at 75% 65%, rgb(200 240 49 / 0.1), transparent 70%);
+  --glass-border: rgb(246 244 236 / 0.12);
+  --shadow-edge: inset 0 1px 0 rgb(246 244 236 / 0.07);
+
+  --shadow-1: 0 1px 1px rgb(0 0 0 / 0.3), 0 1px 3px rgb(0 0 0 / 0.35);
+  --shadow-2: 0 1px 1px rgb(0 0 0 / 0.25), 0 3px 6px rgb(0 0 0 / 0.3), 0 10px 20px rgb(0 0 0 / 0.3);
+  --shadow-3: 0 1px 1px rgb(0 0 0 / 0.25), 0 4px 8px rgb(0 0 0 / 0.28),
+    0 12px 24px rgb(0 0 0 / 0.32), 0 28px 56px rgb(0 0 0 / 0.4);
+  --shadow-4: 0 1px 2px rgb(0 0 0 / 0.25), 0 6px 12px rgb(0 0 0 / 0.28),
+    0 18px 36px rgb(0 0 0 / 0.34), 0 40px 80px rgb(0 0 0 / 0.45), 0 80px 140px rgb(0 0 0 / 0.4);
+
+  --pattern-cordel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='28' viewBox='0 0 72 28'%3E%3Cpath d='M0 14C12 2 24 2 36 14S60 26 72 14' fill='none' stroke='%23f6f4ec' stroke-opacity='.08' stroke-width='1.5'/%3E%3C/svg%3E");
+  --pattern-nodos: radial-gradient(circle at 1px 1px, rgb(246 244 236 / 0.2) 1.1px, transparent 1.4px);
+}
+
+/* Si la persona no eligió tema, seguimos al sistema. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: var(--color-tinta-950);
+    --surface: var(--color-tinta-900);
+    --surface-2: var(--color-tinta-800);
+    --surface-inverse: var(--color-papel-100);
+    --text: var(--color-papel-100);
+    --text-muted: var(--color-tinta-300);
+    --text-inverse: var(--color-tinta-900);
+    --border: var(--color-tinta-700);
+    --border-strong: var(--color-tinta-400);
+    --primary-edge: var(--color-limon-500);
+    --accent: var(--color-mar-300);
+    --accent-soft: var(--color-mar-900);
+    --on-accent-soft: var(--color-mar-200);
+    --focus: var(--color-limon-400);
+    --success: var(--color-selva-300);
+    --success-soft: var(--color-selva-900);
+    --warning: var(--color-aji-300);
+    --warning-soft: var(--color-aji-900);
+    --danger: var(--color-coral-300);
+    --danger-soft: var(--color-coral-900);
+    --glass-bg: rgb(12 43 45 / 0.62);
+    --gradient-aura: radial-gradient(60% 60% at 30% 30%, rgb(19 163 156 / 0.3), transparent 70%),
+    radial-gradient(55% 55% at 75% 65%, rgb(200 240 49 / 0.1), transparent 70%);
+    --glass-border: rgb(246 244 236 / 0.12);
+    --shadow-edge: inset 0 1px 0 rgb(246 244 236 / 0.07);
+    --shadow-1: 0 1px 1px rgb(0 0 0 / 0.3), 0 1px 3px rgb(0 0 0 / 0.35);
+    --shadow-2: 0 1px 1px rgb(0 0 0 / 0.25), 0 3px 6px rgb(0 0 0 / 0.3), 0 10px 20px rgb(0 0 0 / 0.3);
+    --shadow-3: 0 1px 1px rgb(0 0 0 / 0.25), 0 4px 8px rgb(0 0 0 / 0.28),
+      0 12px 24px rgb(0 0 0 / 0.32), 0 28px 56px rgb(0 0 0 / 0.4);
+    --shadow-4: 0 1px 2px rgb(0 0 0 / 0.25), 0 6px 12px rgb(0 0 0 / 0.28),
+      0 18px 36px rgb(0 0 0 / 0.34), 0 40px 80px rgb(0 0 0 / 0.45), 0 80px 140px rgb(0 0 0 / 0.4);
+    --pattern-cordel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='28' viewBox='0 0 72 28'%3E%3Cpath d='M0 14C12 2 24 2 36 14S60 26 72 14' fill='none' stroke='%23f6f4ec' stroke-opacity='.08' stroke-width='1.5'/%3E%3C/svg%3E");
+    --pattern-nodos: radial-gradient(circle at 1px 1px, rgb(246 244 236 / 0.2) 1.1px, transparent 1.4px);
+  }
+}
+
+/* ---------- 8. Semánticos como utilidades de Tailwind ---------- */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-ink: var(--text);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-inverse: var(--text-inverse);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-edge: var(--primary-edge);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent-soft: var(--on-accent-soft);
+  --color-focus: var(--focus);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+}
+
+/* ---------- 9. Base ---------- */
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  .font-display { font-weight: 700; letter-spacing: -0.02em; }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--primary); color: var(--on-primary); }
+
+  /* Foco visible, siempre. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+  }
+
+  /* Objetivo táctil mínimo de 44 px */
+  button, [role="button"], a.tap, input, select, textarea, summary {
+    min-block-size: 44px;
+  }
+}
+
+/* Cifras tabulares para dinero, series y cantidades */
+.cifras {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+  letter-spacing: -0.01em;
+}
+
+/* Superficie de vidrio, solo para lo que flota */
+.vidrio {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-3), var(--shadow-edge);
+}
+
+.patron-cordel { background-image: var(--pattern-cordel); background-size: 72px 28px; }
+.patron-nodos { background-image: var(--pattern-nodos); background-size: 22px 22px; }
+
+/* Quien prefiere menos movimiento, lo recibe. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

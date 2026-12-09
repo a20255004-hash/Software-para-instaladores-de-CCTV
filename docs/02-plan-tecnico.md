@@ -279,3 +279,11 @@ Pago anual: 2 meses de regalo. *Ejemplo de retorno:* 3 contratos de S/ 80/mes ya
 - **Offline en iOS:** sin Background Sync; la cola se vacía al abrir la app. Se avisa al técnico.
 - **Alcance:** el MVP es amplio; los hitos permiten recortar sin romper.
 - **Marca:** el nombre elegido debe pasar la búsqueda en INDECOPI y dominios antes de invertir en identidad impresa.
+
+
+---
+
+## Actualización (tras H0)
+- **Nombre**: Piola (ver `docs/03-marca.md`).
+- **Cotizaciones al cliente**: enlace mágico `/c/:token` sin login + PDF con QR. El cliente acepta, rechaza o deja observaciones **por línea**, con versionado; todo queda registrado como *constancia de aceptación* (no es firma digital Ley 27269).
+- **Supuestos vigentes** (hasta que el usuario diga lo contrario): modo demo sin Supabase, bóveda de credenciales cifrada en el navegador, despliegue en Vercel, landing en H8.
