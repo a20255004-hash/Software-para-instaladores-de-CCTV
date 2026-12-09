@@ -90,3 +90,31 @@ Otros que revisé y descarté por uso real en software u otros negocios peruanos
 > **Mi recomendación:** **Allichay**. Es el que mejor describe lo que hace el producto (instalar, reparar, dejar en orden), tiene el menor riesgo de choque en software y se sostiene como marca "cercana al oficio". Chaka tiene la mejor historia pero el peor riesgo de posicionamiento. Muyuy es el más corto pero el más difícil de proteger.
 
 **Esperando tu elección** (o dime si quieres otra ronda de nombres).
+
+---
+
+## 3. Rondas 2 y 3 de naming (tras el rechazo de la primera tanda)
+
+Criterio ajustado: se descarta un nombre si choca con software o servicios del **mismo rubro** (seguridad electrónica, servicio técnico, gestión de obras) o con una marca peruana de software. Un uso en otro rubro y otro país no descarta, pero se anota como riesgo.
+
+| Nombre | Hallazgo | Veredicto |
+|---|---|---|
+| Alvista | Maletas, suplementos, vidrio y "Alavista Marketing" (Lima) | Descartado |
+| Cablea | Electricistas en España y Francia (mismo rubro) | Descartado |
+| Conforme | Software de cumplimiento (Portugal, Reino Unido); suena a "certificar" | Descartado |
+| Garita | Varias plataformas de control de acceso residencial (Ecuador, Guatemala) | Descartado |
+| Lince | Linceo (IA para cámaras, Perú), Lince Comercial, Lince Italia (alarmas) | Descartado |
+| Rondín | Apps de rondas de guardias (Chile, México) | Descartado |
+| Tinku | Tinku Labs (Arequipa: software y seguridad electrónica), TinkuSoft, otras | Descartado |
+| Tupu | HATUN TUPU (app peruana de campo) | Descartado |
+| Cuadra | Más de 6 productos de software en LatAm | Descartado |
+| Tramo | Software de transporte (Argentina, Chile, otros) | Descartado |
+| Pulso | 8+ productos de software en LatAm | Descartado |
+| Firme | firme.pe (plataforma legal peruana) | Descartado |
+| Visto | Varios SaaS (Brasil, otros) | Descartado |
+| Sello | Software de lealtad | Descartado |
+| Tendido | Solo una app de lavado de autos (Ucrania); palabra genérica del rubro | Reserva |
+| **Cabo** | Cabo® TMS (logística, EE. UU.), app de taxis (Reino Unido), tiendas no relacionadas; nada en CCTV ni en Perú | Finalista con reservas |
+| **Piola** | App de pedidos (España), agencia (Argentina); nada en CCTV ni en Perú | Finalista con reservas |
+
+Pendiente de verificar por el usuario o un abogado: INDECOPI (clases 9, 35 y 42), dominios .pe/.com y redes sociales.
