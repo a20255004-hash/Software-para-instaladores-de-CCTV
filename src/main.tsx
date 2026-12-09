@@ -7,11 +7,16 @@ import "@fontsource-variable/geist-mono/index.css";
 import "./brand/tokens.css";
 import "./brand/brand.css";
 import { App } from "./App";
+import { Marca } from "./routes/Marca";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    {import.meta.env.VITE_STATIC === "1" ? (
+      <Marca />
+    ) : (
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    )}
   </StrictMode>,
 );

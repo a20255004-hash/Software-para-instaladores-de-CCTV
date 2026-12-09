@@ -39,6 +39,8 @@ import {
 } from "../brand/content";
 import { useTheme, type ThemeChoice } from "../brand/theme";
 
+const BASE = import.meta.env.BASE_URL;
+
 const SECCIONES = [
   ["concepto", "Concepto"],
   ["logo", "Logo"],
@@ -313,7 +315,7 @@ function LogoSection() {
           <div className="patron-cordel relative my-4 flex flex-1 items-center justify-center rounded-md bg-bg p-6">
             <Logo variant="principal" width="min(100%, 34rem)" />
           </div>
-          <a className="cifras text-small text-accent underline underline-offset-4" href="/brand/piola-principal.svg" download>
+          <a className="cifras text-small text-accent underline underline-offset-4" href={`${BASE}brand/piola-principal.svg`} target="_blank" rel="noreferrer">
             piola-principal.svg
           </a>
         </Tile>
@@ -322,7 +324,7 @@ function LogoSection() {
           <Tile className="bg-surface-inverse !text-ink-inverse" delay={60}>
             <p className="cifras mb-4 text-small opacity-80">Horizontal · sobre tinta</p>
             <Logo variant="horizontal" tone="dark" width="100%" />
-            <a className="cifras mt-4 inline-block text-small underline underline-offset-4" href="/brand/piola-horizontal.svg" download>
+            <a className="cifras mt-4 inline-block text-small underline underline-offset-4" href={`${BASE}brand/piola-horizontal.svg`} target="_blank" rel="noreferrer">
               piola-horizontal.svg
             </a>
           </Tile>
@@ -330,7 +332,7 @@ function LogoSection() {
             <div className="aura absolute inset-0 -z-10" aria-hidden />
             <p className="cifras mb-4 text-small text-ink-muted">Ícono · app y redes</p>
             <Logo variant="icon" width={112} />
-            <a className="cifras mt-4 inline-block text-small text-accent underline underline-offset-4" href="/brand/piola-icono.svg" download>
+            <a className="cifras mt-4 inline-block text-small text-accent underline underline-offset-4" href={`${BASE}brand/piola-icono.svg`} target="_blank" rel="noreferrer">
               piola-icono.svg
             </a>
           </Tile>
@@ -339,14 +341,14 @@ function LogoSection() {
         <Tile className="md:col-span-2 !bg-papel-100 !text-tinta-900" delay={60}>
           <p className="cifras mb-4 text-small">Mono oscuro</p>
           <Logo variant="wordmark" tone="mono" width="100%" className="text-tinta-900" />
-          <a className="cifras mt-4 inline-block text-small underline underline-offset-4" href="/brand/piola-mono-oscuro.svg" download>
+          <a className="cifras mt-4 inline-block text-small underline underline-offset-4" href={`${BASE}brand/piola-mono-oscuro.svg`} target="_blank" rel="noreferrer">
             piola-mono-oscuro.svg
           </a>
         </Tile>
         <Tile className="md:col-span-2 !border-tinta-700 !bg-tinta-900 !text-papel-100" delay={120}>
           <p className="cifras mb-4 text-small">Mono claro</p>
           <Logo variant="wordmark" tone="mono" width="100%" className="text-papel-100" />
-          <a className="cifras mt-4 inline-block text-small underline underline-offset-4" href="/brand/piola-mono-claro.svg" download>
+          <a className="cifras mt-4 inline-block text-small underline underline-offset-4" href={`${BASE}brand/piola-mono-claro.svg`} target="_blank" rel="noreferrer">
             piola-mono-claro.svg
           </a>
         </Tile>
@@ -355,12 +357,12 @@ function LogoSection() {
           <div className="flex items-end gap-4">
             {sizes.map((s) => (
               <div key={s} className="text-center">
-                <img src="/brand/favicon.svg" width={s} height={s} alt={`Favicon a ${s} píxeles`} />
+                <img src={`${BASE}brand/favicon.svg`} width={s} height={s} alt={`Favicon a ${s} píxeles`} />
                 <p className="cifras mt-1 text-micro text-ink-muted">{s}</p>
               </div>
             ))}
           </div>
-          <a className="cifras mt-4 inline-block text-small text-accent underline underline-offset-4" href="/brand/favicon.svg" download>
+          <a className="cifras mt-4 inline-block text-small text-accent underline underline-offset-4" href={`${BASE}brand/favicon.svg`} target="_blank" rel="noreferrer">
             favicon.svg
           </a>
         </Tile>
@@ -839,20 +841,20 @@ function Aplicaciones() {
         <Tile className="flex flex-col items-center justify-center md:col-span-2" delay={0}>
           <p className="cifras mb-4 self-start text-small text-ink-muted">Avatar para redes</p>
           <img
-            src="/brand/avatar-1024.png"
+            src={`${BASE}brand/avatar-1024.png`}
             alt="Avatar de Piola: la letra p en cuerda blanca con nodo limón sobre fondo tinta"
             width={180}
             height={180}
             className="rounded-full shadow-3"
           />
-          <a className="cifras mt-4 text-small text-accent underline underline-offset-4" href="/brand/avatar-1024.png" download>
+          <a className="cifras mt-4 text-small text-accent underline underline-offset-4" href={`${BASE}brand/avatar-1024.png`} target="_blank" rel="noreferrer">
             avatar-1024.png
           </a>
         </Tile>
 
         <Tile className="md:col-span-4 !p-0 overflow-hidden" delay={60}>
           <img
-            src="/brand/og-1200x630.png"
+            src={`${BASE}brand/og-1200x630.png`}
             alt="Imagen para compartir: logotipo de Piola y la frase Todo bien tendido"
             width={1200}
             height={630}
