@@ -20,7 +20,7 @@ Piola es la cuerda fina de obra; «qué piola» es «qué bien hecho». El logo 
 ## Decisiones
 - **Color**: tinta (confianza técnica) · mar (conexión activa) · limón (lo que hay que ver; nunca como texto sobre claro) · papel (fondo cálido a pleno sol) · ají (por vencer) · coral (error) · selva (listo). Los componentes usan solo tokens **semánticos** (`bg`, `text`, `primary`…); los primitivos viven únicamente en `tokens.css` (`@theme static`).
 - **Contraste**: 23 pares × 2 temas validados (texto principal AAA, secundario ≥ 4,5:1, bordes y foco ≥ 3:1). La página `/marca` los recalcula en vivo.
-- **Tipografía** (libres, OFL, autoalojadas con Fontsource): Bricolage Grotesque (títulos) · Figtree (texto) · Geist Mono (cifras tabulares).
+- **Tipografía** (libres, OFL, autoalojadas con Fontsource): Bricolage Grotesque (títulos) · Figtree (texto y cifras tabulares, cero normal sin raya).
 - **Lenguaje visual**: íconos lucide a 1,75 px con un nodo limón; patrones «cordel» y «nodos»; radios 6/10/16/24/32; sombras en 4 capas teñidas de tinta + glow; vidrio solo para lo que flota.
 - **Movimiento**: 4 curvas (asentar, salir, mover, rebote) y 5 duraciones (90–700 ms); `prefers-reduced-motion` lo reduce a 1 ms.
 - **Voz**: español peruano, de tú, directo y con oficio. Nunca decimos «certifica» (la plataforma ayuda a organizar, no certifica cumplimiento).

@@ -114,10 +114,10 @@ export const TIPOGRAFIA = [
     muestra: "Revisa el checklist antes de salir a la visita.",
   },
   {
-    clase: "font-mono cifras",
-    nombre: "Geist Mono",
+    clase: "font-sans cifras",
+    nombre: "Figtree · cifras",
     rol: "Cifras, series y códigos",
-    detalle: "Cifras tabulares y cero con raya: los montos y los seriales se alinean en columna.",
+    detalle: "La misma Figtree con cifras tabulares y cero redondo normal: los montos y los seriales se alinean en columna.",
     muestra: "S/ 12 480,00 · SN 7F3A-0921",
   },
 ] as const;

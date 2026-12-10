@@ -516,8 +516,8 @@ function Tipografia() {
     <Section
       id="tipografia"
       kicker="04 · Tipografía"
-      title="Tres voces, un orden"
-      lead="Una grotesca con carácter para titular, una redonda legible para leer y una monoespaciada para que las cifras cuadren en columna. Las tres son libres (OFL) y se sirven desde la propia app."
+      title="Dos familias, tres oficios"
+      lead="Una grotesca con carácter para titular, la misma redonda legible para leer y, con cifras tabulares, para que los montos cuadren en columna. Las dos son libres (OFL) y se sirven desde la propia app."
     >
       <div className="grid gap-4 md:grid-cols-3">
         {TIPOGRAFIA.map((t, i) => (
@@ -564,7 +564,7 @@ function Tipografia() {
           <h3 className="text-h3">Reglas de uso</h3>
           <ul className="mt-3 space-y-2 text-ink-muted" role="list">
             <li>El texto de lectura nunca baja de 16 px; las ayudas, de 14 px.</li>
-            <li>Todo monto, cantidad y serial va en Geist Mono con cifras tabulares.</li>
+            <li>Todo monto, cantidad y serial va en Figtree con cifras tabulares y cero normal.</li>
             <li>Un solo Display por pantalla; los títulos usan <code className="cifras">text-wrap: balance</code>.</li>
             <li>Máximo 70 caracteres por línea en párrafos largos.</li>
             <li>El peso 400 solo en texto corrido; botones y etiquetas, 600 o más.</li>

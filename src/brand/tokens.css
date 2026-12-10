@@ -77,7 +77,6 @@
   /* ---------- 2. Tipografía ---------- */
   --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
   --text-micro: 0.75rem;
   --text-micro--line-height: 1.2rem;
@@ -338,10 +337,10 @@
 
 /* Cifras tabulares para dinero, series y cantidades */
 .cifras {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum" 1, "zero" 1;
-  letter-spacing: -0.01em;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums; /* cifras del mismo ancho, cero redondo normal (sin raya) */
+  font-feature-settings: "tnum" 1;
+  letter-spacing: 0;
 }
 
 /* Superficie de vidrio, solo para lo que flota */
