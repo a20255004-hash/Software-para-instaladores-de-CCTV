@@ -34,19 +34,16 @@ function parse(blockText: string): Record<string, string> {
   return out;
 }
 
-const light = parse(block(":root,\n[data-theme=\"light\"]"));
-const darkOverrides = parse(block("[data-theme=\"dark\"]"));
-const dark = { ...light, ...darkOverrides };
+// Piola es solo claro: un único conjunto de tokens semánticos.
+const light = parse(block(":root {"));
 
 let fail = 0;
-for (const [name, theme] of [["claro", light], ["oscuro", dark]] as const) {
-  console.log(`\n== Modo ${name} ==`);
-  for (const [fg, bg, min, what] of PAIRS) {
-    const r = ratio(theme[fg], theme[bg]);
-    const ok = r >= min;
-    if (!ok) fail++;
-    console.log(`${ok ? "OK  " : "FALLA"} ${r.toFixed(2).padStart(5)}:1  (mín ${min})  ${what}  [${fg} ${theme[fg]} / ${bg} ${theme[bg]}]`);
-  }
+console.log("\n== Piola · modo claro (único) ==");
+for (const [fg, bg, min, what] of PAIRS) {
+  const r = ratio(light[fg], light[bg]);
+  const ok = r >= min;
+  if (!ok) fail++;
+  console.log(`${ok ? "OK  " : "FALLA"} ${r.toFixed(2).padStart(5)}:1  (mín ${min})  ${what}  [${fg} ${light[fg]} / ${bg} ${light[bg]}]`);
 }
-console.log(fail ? `\n${fail} par(es) no cumplen.` : "\nTodos los pares cumplen WCAG AA (y los de texto principal, AAA).");
+console.log(fail ? `\n${fail} par(es) no cumplen.` : "\nTodos los pares cumplen WCAG AA (y el texto principal, AAA).");
 process.exit(fail ? 1 : 0);

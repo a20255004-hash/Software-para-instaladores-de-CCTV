@@ -1,22 +1,14 @@
-import type { CSSProperties } from "react";
-import {
-  CSS_PALETTE,
-  horizontal,
-  icon,
-  monoPalette,
-  principal,
-  wordmark,
-  type SvgParts,
-} from "./logo-defs";
+import { useId, type CSSProperties } from "react";
+import { CSS_PALETTE, horizontal, icono, monoPalette, principal, simbolo, type SvgParts } from "./logo-defs";
 
-export type LogoVariant = "principal" | "wordmark" | "horizontal" | "icon";
-/** auto = sigue el tema · light = tinta sobre fondo claro · dark = papel sobre fondo oscuro · mono = un solo color (currentColor) */
-export type LogoTone = "auto" | "light" | "dark" | "mono";
+export type LogoVariant = "principal" | "horizontal" | "simbolo" | "icon";
+/** color = versión de marca · mono = un solo color (currentColor, para fondos de color o grabados) */
+export type LogoTone = "color" | "mono";
 
 interface Props {
   variant?: LogoVariant;
   tone?: LogoTone;
-  /** la cuerda se dibuja sola y el nodo se enciende */
+  /** los anillos se dibujan solos y el punto REC se enciende */
   animated?: boolean;
   /** ancho CSS; el alto sale de la proporción */
   width?: number | string;
@@ -25,50 +17,39 @@ interface Props {
   title?: string;
 }
 
-const PAPER = "var(--color-papel-100)";
-
-function build(variant: LogoVariant, tone: LogoTone, animated: boolean): SvgParts {
-  const base =
-    tone === "mono"
-      ? monoPalette("currentColor")
-      : tone === "light"
-        ? { ...CSS_PALETTE, ink: "var(--color-tinta-900)", nodeEdge: "var(--color-tinta-900)" }
-        : tone === "dark"
-          ? { ...CSS_PALETTE, ink: PAPER, nodeEdge: "var(--color-limon-500)" }
-          : CSS_PALETTE;
+function build(variant: LogoVariant, tone: LogoTone, animated: boolean, id: string): SvgParts {
+  const pal = tone === "mono" ? monoPalette("currentColor") : CSS_PALETTE;
   switch (variant) {
     case "principal":
-      return principal(base, animated);
-    case "wordmark":
-      return wordmark(base, animated);
+      return principal(pal, id, animated);
     case "horizontal":
-      return horizontal(base, PAPER, animated);
+      return horizontal(pal, id, animated);
+    case "simbolo":
+      return simbolo(pal, id, animated);
     case "icon":
-      return icon(base, PAPER, { animate: animated });
+      return icono(
+        tone === "mono"
+          ? { plate: "var(--color-naranja-500)", ringL: "var(--color-grafito-900)", ringR: "var(--color-grafito-900)", lens: "none", dot: "var(--color-grafito-900)" }
+          : { plate: "var(--color-naranja-500)", ringL: "var(--color-grafito-900)", ringR: "var(--color-papel-50)", lens: "var(--color-grafito-900)", dot: "var(--color-ambar-500)" },
+        id,
+        animated,
+      );
   }
 }
 
-export function Logo({
-  variant = "principal",
-  tone = "auto",
-  animated = false,
-  width,
-  className,
-  style,
-  title = "Piola",
-}: Props) {
-  const parts = build(variant, tone, animated);
+/** Logo de Piola. Contenido SVG estático generado desde logo-defs.ts (nada viene de usuarios). */
+export function Logo({ variant = "horizontal", tone = "color", animated = false, width = "100%", className, style, title = "Piola" }: Props) {
+  const id = `ojo-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const parts = build(variant, tone, animated, id);
   return (
     <svg
       viewBox={parts.viewBox}
       role="img"
       aria-label={title}
-      width={width}
+      width={typeof width === "number" ? width : undefined}
       className={className}
-      style={{ aspectRatio: `${parts.w} / ${parts.h}`, height: "auto", ...style }}
-    >
-      <title>{title}</title>
-      <g dangerouslySetInnerHTML={{ __html: parts.inner }} />
-    </svg>
+      style={{ width: typeof width === "number" ? undefined : width, height: "auto", display: "block", ...style }}
+      dangerouslySetInnerHTML={{ __html: parts.inner }}
+    />
   );
 }

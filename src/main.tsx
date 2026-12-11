@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import "@fontsource-variable/bricolage-grotesque/index.css";
+import "@fontsource-variable/inter-tight/index.css";
 import "@fontsource-variable/figtree/index.css";
 import "./brand/tokens.css";
 import "./brand/brand.css";

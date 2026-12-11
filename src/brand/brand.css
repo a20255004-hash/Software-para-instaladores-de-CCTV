@@ -1,19 +1,28 @@
 /* Piola · animaciones y utilidades de la guía de marca. Solo tokens, ningún color suelto. */
 
-/* La cuerda se dibuja y el nodo se enciende */
-.cord {
+/* Los anillos se dibujan, la lente se llena y el punto REC se enciende */
+.ojo-anillo {
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
-  animation: tender var(--duration-escena) var(--ease-asentar) forwards;
-  animation-delay: calc(var(--i, 0) * 90ms);
+  animation: trazar var(--duration-escena) var(--ease-asentar) forwards;
+  animation-delay: calc(var(--i, 0) * 140ms);
 }
-.node {
+.ojo-lente {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: llenar var(--duration-pausado) var(--ease-asentar) 520ms both;
+}
+.ojo-punto {
   transform-box: fill-box;
   transform-origin: center;
-  animation: encender var(--duration-pausado) var(--ease-rebote) 650ms both;
+  animation: encender var(--duration-pausado) var(--ease-rebote) 820ms both;
 }
-@keyframes tender {
+@keyframes trazar {
   to { stroke-dashoffset: 0; }
+}
+@keyframes llenar {
+  from { opacity: 0; transform: scale(0.6, 1); }
+  to { opacity: 1; transform: scale(1); }
 }
 @keyframes encender {
   from { transform: scale(0); opacity: 0; }
@@ -35,7 +44,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] { opacity: 1; transform: none; }
-  .cord { stroke-dashoffset: 0; }
+  .ojo-anillo { stroke-dashoffset: 0; }
 }
 
 /* Aura: degradado vivo y lento, solo detrás del héroe */
@@ -104,14 +113,14 @@
   transition: background-color var(--duration-rapido) var(--ease-asentar), color var(--duration-rapido) var(--ease-asentar);
 }
 .nav-link:hover { color: var(--text); background: var(--surface-2); }
-.nav-link[aria-current="true"] { background: var(--surface-inverse); color: var(--text-inverse); }
+.nav-link[aria-current="true"] { background: var(--primary); color: var(--on-primary); box-shadow: inset 0 0 0 1.5px var(--primary-edge); }
 
 }
 
 /* Salto al contenido */
 .skip {
   position: fixed; left: 1rem; top: -4rem; z-index: 100;
-  background: var(--surface-inverse); color: var(--text-inverse);
+  background: var(--primary); color: var(--on-primary); border: 2px solid var(--primary-edge);
   padding: 0.75rem 1rem; border-radius: var(--radius-sm);
   transition: top var(--duration-rapido) var(--ease-asentar);
 }

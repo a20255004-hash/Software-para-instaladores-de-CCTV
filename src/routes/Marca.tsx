@@ -12,11 +12,8 @@ import {
   HardDrive,
   KeyRound,
   MapPin,
-  Monitor,
-  Moon,
   Receipt,
   ShieldCheck,
-  Sun,
   Wrench,
 } from "lucide-react";
 import { Logo } from "../brand/Logo";
@@ -37,7 +34,6 @@ import {
   USAR,
   type Familia,
 } from "../brand/content";
-import { useTheme, type ThemeChoice } from "../brand/theme";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -173,16 +169,9 @@ function FamiliaCard({ f, delay }: { f: Familia; delay: number }) {
   );
 }
 
-/* ------------------------------------------------------------------ nav + tema */
-
-const TEMAS: { id: ThemeChoice; label: string; Icon: typeof Sun }[] = [
-  { id: "light", label: "Claro", Icon: Sun },
-  { id: "dark", label: "Oscuro", Icon: Moon },
-  { id: "system", label: "Sistema", Icon: Monitor },
-];
+/* ------------------------------------------------------------------ nav */
 
 function FloatingNav({ active }: { active: string }) {
-  const { choice, setChoice } = useTheme();
   return (
     <header className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-3 md:bottom-auto md:top-4">
       <div className="vidrio pointer-events-auto flex max-w-full items-center gap-1 rounded-full p-1.5">
@@ -196,23 +185,6 @@ function FloatingNav({ active }: { active: string }) {
             </a>
           ))}
         </nav>
-        <div role="group" aria-label="Tema" className="ml-1 flex shrink-0 rounded-full bg-surface-2 p-0.5">
-          {TEMAS.map(({ id, label, Icon }) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setChoice(id)}
-              aria-pressed={choice === id}
-              aria-label={label}
-              title={label}
-              className={`btn !min-w-11 !gap-0 !rounded-full !px-0 ${
-                choice === id ? "bg-surface-inverse text-ink-inverse" : "text-ink-muted hover:text-ink"
-              }`}
-            >
-              <Icon size={18} strokeWidth={1.75} aria-hidden />
-            </button>
-          ))}
-        </div>
       </div>
     </header>
   );
@@ -226,13 +198,13 @@ function Hero() {
       <div className="aura absolute inset-x-[-12%] top-[-18%] -z-10 h-[130%] [mask-image:radial-gradient(closest-side,#000_55%,transparent)]" aria-hidden />
       <div className="patron-nodos absolute inset-0 -z-10 opacity-60 [mask-image:radial-gradient(70%_60%_at_50%_30%,#000,transparent)]" aria-hidden />
       <p className="cifras mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-4 py-1.5 text-small text-ink-muted backdrop-blur">
-        <span className="h-2 w-2 rounded-full bg-limon-500 ring-2 ring-primary-edge" aria-hidden />
-        Guía de marca · v0.1
+        <span className="h-2 w-2 rounded-full bg-primary ring-2 ring-primary-edge" aria-hidden />
+        Guía de marca · v0.2
       </p>
       <h1 id="hero-t" className="sr-only">
         Piola. {TAGLINE}
       </h1>
-      <Logo variant="wordmark" animated width="min(100%, 38rem)" className="block" />
+      <Logo variant="horizontal" animated width="min(100%, 38rem)" className="block" />
       <p className="mt-8 max-w-2xl font-display text-h2 font-bold tracking-tight">{TAGLINE}</p>
       <p className="mt-4 max-w-xl text-lead text-ink-muted">{DESCRIPTOR}</p>
       <div className="mt-10 flex flex-wrap gap-3">
@@ -247,6 +219,16 @@ function Hero() {
   );
 }
 
+function PasoSvg({ fig }: { fig: "campo" | "control" | "ojo" }) {
+  if (fig === "ojo") return <Logo variant="simbolo" width="100%" className="h-40 w-full" title="Los dos anillos con la lente y el punto REC" />;
+  return (
+    <svg viewBox="4 24 152 112" className="h-40 w-full" role="img" aria-label={fig === "campo" ? "Un anillo naranja" : "Un anillo naranja y otro grafito"}>
+      <circle cx="58" cy="80" r="46" fill="none" strokeWidth="11" style={{ stroke: "var(--color-naranja-500)" }} />
+      {fig === "control" && <circle cx="102" cy="80" r="46" fill="none" strokeWidth="11" style={{ stroke: "var(--color-grafito-700)" }} />}
+    </svg>
+  );
+}
+
 function Concepto() {
   return (
     <Section id="concepto" kicker="01 · Concepto" title={CONCEPT.titulo} lead={CONCEPT.texto}>
@@ -254,32 +236,16 @@ function Concepto() {
         <Tile className="md:col-span-4 md:row-span-2 overflow-hidden !p-0">
           <div className="grid h-full md:grid-cols-3">
             {[
-              { n: "1", t: "Una cuerda", d: "Trazo parejo, extremos redondos. Sin adornos: lo que sostiene.", fig: "cuerda" },
-              { n: "2", t: "Que dibuja la «p»", d: "Asta y panza son la misma cuerda dando una vuelta.", fig: "p" },
-              { n: "3", t: "Y llega al nodo", d: "El limón se enciende donde la señal llega a la cámara.", fig: "nodo" },
-            ].map((s, i) => (
-              <figure key={s.n} className={`flex flex-col gap-4 p-6 ${i ? "md:border-l md:border-line" : ""}`}>
-                <svg viewBox="0 0 80 100" className="h-40 w-full" role="img" aria-label={s.t}>
-                  <g fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="6" style={{ stroke: "var(--text)" }}>
-                    {s.fig === "cuerda" && <path d="M14 90 C30 60 8 40 26 22 C38 10 56 10 66 20" strokeDasharray="1 0" />}
-                    {s.fig !== "cuerda" && (
-                      <>
-                        <path d="M26 16V88" />
-                        <circle cx="38" cy="36" r="12" />
-                      </>
-                    )}
-                  </g>
-                  {s.fig === "nodo" && (
-                    <circle cx="26" cy="88" r="7" strokeWidth="3" style={{ fill: "var(--color-limon-500)", stroke: "var(--primary-edge)" }} />
-                  )}
-                  {s.fig === "cuerda" && (
-                    <circle cx="66" cy="20" r="3" style={{ fill: "var(--text)" }} />
-                  )}
-                </svg>
+              { n: "1", t: "Un anillo de campo", d: "El trabajo del técnico en el sitio: instalar, probar, dejar andando.", fig: "campo" },
+              { n: "2", t: "Otro de control", d: "La oficina que cotiza, programa, cobra y responde ante el cliente.", fig: "control" },
+              { n: "3", t: "Donde se cruzan, el ojo", d: "Nace una lente con el punto REC en el centro: todo a la vista.", fig: "ojo" },
+            ].map((x, i) => (
+              <figure key={x.n} className={`flex flex-col gap-4 p-6 ${i ? "md:border-l md:border-line" : ""}`}>
+                <PasoSvg fig={x.fig as "campo" | "control" | "ojo"} />
                 <figcaption>
-                  <p className="cifras text-small text-accent">Paso {s.n}</p>
-                  <p className="font-display text-h3">{s.t}</p>
-                  <p className="mt-1 text-ink-muted">{s.d}</p>
+                  <p className="cifras text-small text-accent">Paso {x.n}</p>
+                  <p className="font-display text-h3">{x.t}</p>
+                  <p className="mt-1 text-ink-muted">{x.d}</p>
                 </figcaption>
               </figure>
             ))}
@@ -290,15 +256,21 @@ function Concepto() {
           <p className="mt-2 font-display text-h2">«¡Qué piola!»</p>
           <p className="mt-2 text-ink-muted">Se dice de algo bien hecho y sin complicarse. Es el estándar que queremos para cada visita.</p>
         </Tile>
-        <Tile className="md:col-span-2 bg-surface-inverse !text-ink-inverse" delay={160}>
-          <p className="cifras text-small opacity-80">Promesa</p>
+        <Tile className="md:col-span-2 !border-primary-edge !bg-primary !text-on-primary" delay={160}>
+          <p className="cifras text-small">Promesa</p>
           <p className="mt-2 font-display text-h2">{TAGLINE}</p>
-          <p className="mt-2 opacity-85">Tendido es el cable en la pared… y también lo que queda en orden en tu negocio.</p>
+          <p className="mt-2">Lo ve el cliente en su pantalla y lo ves tú en la tuya: obras en orden, equipos registrados, papeles al día.</p>
         </Tile>
       </div>
     </Section>
   );
 }
+
+const DESC = (href: string) => (
+  <a className="cifras mt-4 inline-block text-small text-accent underline underline-offset-4" href={`${BASE}brand/${href}`} target="_blank" rel="noreferrer">
+    {href}
+  </a>
+);
 
 function LogoSection() {
   const sizes = [16, 24, 32, 48];
@@ -306,77 +278,72 @@ function LogoSection() {
     <Section
       id="logo"
       kicker="02 · Logo"
-      title="Una cuerda, un nodo"
-      lead="Seis versiones, un solo dibujo. Todas salen de la misma geometría y se descargan en SVG (y PNG donde hace falta)."
+      title="Dos anillos y un ojo"
+      lead="Siete archivos, un solo dibujo. Todas las versiones salen de la misma geometría y se descargan en SVG (y PNG donde hace falta). Siempre sobre fondos claros o sobre naranja."
     >
       <div className="grid gap-4 md:grid-cols-6">
         <Tile className="flex flex-col md:col-span-4 md:row-span-2">
-          <p className="cifras text-small text-ink-muted">Principal · con zona de respeto</p>
-          <div className="patron-cordel relative my-4 flex flex-1 items-center justify-center rounded-md bg-bg p-6">
-            <Logo variant="principal" width="min(100%, 34rem)" />
+          <p className="cifras text-small text-ink-muted">Principal · horizontal, con zona de respeto</p>
+          <div className="patron-anillos relative my-4 flex flex-1 items-center justify-center rounded-md bg-bg p-6 md:p-10">
+            <Logo variant="horizontal" width="min(100%, 34rem)" />
           </div>
-          <a className="cifras text-small text-accent underline underline-offset-4" href={`${BASE}brand/piola-principal.svg`} target="_blank" rel="noreferrer">
-            piola-principal.svg
-          </a>
+          {DESC("piola-horizontal.svg")}
         </Tile>
 
-        <div className="md:col-span-2 grid gap-4">
-          <Tile className="bg-surface-inverse !text-ink-inverse" delay={60}>
-            <p className="cifras mb-4 text-small opacity-80">Horizontal · sobre tinta</p>
-            <Logo variant="horizontal" tone="dark" width="100%" />
-            <a className="cifras mt-4 inline-block text-small underline underline-offset-4" href={`${BASE}brand/piola-horizontal.svg`} target="_blank" rel="noreferrer">
-              piola-horizontal.svg
-            </a>
+        <div className="grid gap-4 md:col-span-2">
+          <Tile delay={60}>
+            <p className="cifras mb-4 text-small text-ink-muted">Vertical · portadas y carteles</p>
+            <Logo variant="principal" width="min(60%, 9rem)" />
+            {DESC("piola-principal.svg")}
           </Tile>
           <Tile className="relative isolate overflow-hidden" delay={120}>
             <div className="aura absolute inset-0 -z-10" aria-hidden />
             <p className="cifras mb-4 text-small text-ink-muted">Ícono · app y redes</p>
             <Logo variant="icon" width={112} />
-            <a className="cifras mt-4 inline-block text-small text-accent underline underline-offset-4" href={`${BASE}brand/piola-icono.svg`} target="_blank" rel="noreferrer">
-              piola-icono.svg
-            </a>
+            {DESC("piola-icono.svg")}
           </Tile>
         </div>
 
-        <Tile className="md:col-span-2 !bg-papel-100 !text-tinta-900" delay={60}>
-          <p className="cifras mb-4 text-small">Mono oscuro</p>
-          <Logo variant="wordmark" tone="mono" width="100%" className="text-tinta-900" />
-          <a className="cifras mt-4 inline-block text-small underline underline-offset-4" href={`${BASE}brand/piola-mono-oscuro.svg`} target="_blank" rel="noreferrer">
-            piola-mono-oscuro.svg
-          </a>
+        <Tile className="md:col-span-2" delay={60}>
+          <p className="cifras mb-4 text-small text-ink-muted">Símbolo solo</p>
+          <Logo variant="simbolo" width="min(70%, 9rem)" />
+          {DESC("piola-simbolo.svg")}
         </Tile>
-        <Tile className="md:col-span-2 !border-tinta-700 !bg-tinta-900 !text-papel-100" delay={120}>
-          <p className="cifras mb-4 text-small">Mono claro</p>
-          <Logo variant="wordmark" tone="mono" width="100%" className="text-papel-100" />
-          <a className="cifras mt-4 inline-block text-small underline underline-offset-4" href={`${BASE}brand/piola-mono-claro.svg`} target="_blank" rel="noreferrer">
-            piola-mono-claro.svg
-          </a>
+        <Tile className="md:col-span-2" delay={120}>
+          <p className="cifras mb-4 text-small text-ink-muted">Mono grafito · sellos y facturas</p>
+          <Logo variant="horizontal" tone="mono" width="100%" className="text-grafito-900" />
+          {DESC("piola-mono-grafito.svg")}
         </Tile>
-        <Tile className="md:col-span-2" delay={180}>
-          <p className="cifras mb-4 text-small text-ink-muted">Favicon · 16 a 48 px</p>
-          <div className="flex items-end gap-4">
-            {sizes.map((s) => (
-              <div key={s} className="text-center">
-                <img src={`${BASE}brand/favicon.svg`} width={s} height={s} alt={`Favicon a ${s} píxeles`} />
-                <p className="cifras mt-1 text-micro text-ink-muted">{s}</p>
-              </div>
-            ))}
-          </div>
-          <a className="cifras mt-4 inline-block text-small text-accent underline underline-offset-4" href={`${BASE}brand/favicon.svg`} target="_blank" rel="noreferrer">
-            favicon.svg
+        <Tile className="md:col-span-2 !border-primary-edge !bg-primary !text-grafito-900" delay={180}>
+          <p className="cifras mb-4 text-small">Mono blanco · solo sobre naranja o color</p>
+          <Logo variant="horizontal" tone="mono" width="100%" className="text-white" />
+          <a className="cifras mt-4 inline-block text-small underline underline-offset-4" href={`${BASE}brand/piola-mono-blanco.svg`} target="_blank" rel="noreferrer">
+            piola-mono-blanco.svg
           </a>
         </Tile>
 
-        <Tile className="md:col-span-3" delay={60}>
+        <Tile className="md:col-span-2" delay={0}>
+          <p className="cifras mb-4 text-small text-ink-muted">Favicon · 16 a 48 px</p>
+          <div className="flex items-end gap-4">
+            {sizes.map((n) => (
+              <div key={n} className="text-center">
+                <img src={`${BASE}brand/favicon.svg`} width={n} height={n} alt={`Favicon a ${n} píxeles`} />
+                <p className="cifras mt-1 text-micro text-ink-muted">{n}</p>
+              </div>
+            ))}
+          </div>
+          {DESC("favicon.svg")}
+        </Tile>
+        <Tile className="md:col-span-2" delay={60}>
           <h3 className="text-h3">Zona de respeto</h3>
           <p className="mt-2 text-ink-muted">
-            Deja libre, alrededor del logotipo, el alto del nodo (16 u en el dibujo). Sobre fondos con textura o foto, usa la versión mono sobre una placa lisa.
+            Deja libre, alrededor del logotipo, el diámetro del punto REC (24 u en el dibujo). Sobre fotos o texturas, usa la versión mono sobre una placa lisa.
           </p>
         </Tile>
-        <Tile className="md:col-span-3" delay={120}>
+        <Tile className="md:col-span-2" delay={120}>
           <h3 className="text-h3">Tamaños mínimos y usos incorrectos</h3>
           <p className="mt-2 text-ink-muted">
-            Logotipo desde 72 px de ancho; ícono desde 16 px. No estires, no rellenes el trazo, no cambies el limón del nodo por otro color y no pongas limón sobre fondo claro sin su borde de tinta.
+            Logotipo desde 96 px de ancho; ícono desde 16 px. No estires, no cambies el orden de los colores, no pongas el logo a color sobre fondos oscuros (Piola no los usa) y no rellenes la lente con otro color.
           </p>
         </Tile>
       </div>
@@ -384,7 +351,7 @@ function LogoSection() {
   );
 }
 
-function ContrastTable({ resolved }: { resolved: string }) {
+function ContrastTable() {
   const [rows, setRows] = useState<{ fg: string; bg: string; min: number; what: string; fgHex: string; bgHex: string; r: number }[]>([]);
   useEffect(() => {
     setRows(
@@ -394,15 +361,15 @@ function ContrastTable({ resolved }: { resolved: string }) {
         return { fg, bg, min, what, fgHex, bgHex, r: ratio(fgHex, bgHex) };
       }),
     );
-  }, [resolved]);
+  }, []);
   const fails = rows.filter((x) => x.r < x.min).length;
 
   return (
     <Tile className="!p-0 overflow-hidden" delay={0}>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-6">
         <div>
-          <h3 className="text-h3">Contraste en vivo · modo {resolved === "dark" ? "oscuro" : "claro"}</h3>
-          <p className="mt-1 text-ink-muted">Se calcula ahora mismo con los tokens de esta página (WCAG 2.2). Cambia el tema y se recalcula.</p>
+          <h3 className="text-h3">Contraste en vivo</h3>
+          <p className="mt-1 text-ink-muted">Se calcula ahora mismo con los tokens de esta página (WCAG 2.2).</p>
         </div>
         <p
           className={`cifras rounded-full px-4 py-1.5 text-small font-semibold ${fails ? "bg-danger-soft text-danger" : "bg-success-soft text-success"}`}
@@ -461,13 +428,13 @@ function ContrastTable({ resolved }: { resolved: string }) {
   );
 }
 
-function ColorSection({ resolved }: { resolved: string }) {
+function ColorSection() {
   return (
     <Section
       id="color"
       kicker="03 · Color"
-      title="Colores con un trabajo asignado"
-      lead="Cada color significa algo. Los componentes solo usan tokens semánticos (fondo, texto, primario…); los primitivos viven en un único archivo, tokens.css."
+      title="Grafito, naranja y mucho papel"
+      lead="Cada color significa algo. Todos los fondos son claros: el grafito escribe, el naranja actúa y el ámbar avisa. Los componentes solo usan tokens semánticos; los primitivos viven en un único archivo, tokens.css."
     >
       <div className="grid gap-4 md:grid-cols-2">
         {FAMILIAS.map((f, i) => (
@@ -478,7 +445,7 @@ function ColorSection({ resolved }: { resolved: string }) {
       <h3 className="mt-14 mb-4 text-h3" data-reveal>
         Estados
       </h3>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2">
         {ESTADOS.map((f, i) => (
           <FamiliaCard key={f.id} f={f} delay={i * 60} />
         ))}
@@ -503,7 +470,7 @@ function ColorSection({ resolved }: { resolved: string }) {
       <h3 className="mt-14 mb-4 text-h3" data-reveal>
         Accesibilidad verificada
       </h3>
-      <ContrastTable resolved={resolved} />
+      <ContrastTable />
       <p className="mt-4 text-small text-ink-muted" data-reveal>
         También se valida en consola: <code className="cifras rounded bg-surface-2 px-1.5 py-0.5">npm run marca:contraste</code>. Si un par falla, el comando termina con error y no se publica.
       </p>
@@ -517,7 +484,7 @@ function Tipografia() {
       id="tipografia"
       kicker="04 · Tipografía"
       title="Dos familias, tres oficios"
-      lead="Una grotesca con carácter para titular, la misma redonda legible para leer y, con cifras tabulares, para que los montos cuadren en columna. Las dos son libres (OFL) y se sirven desde la propia app."
+      lead="Una grotesca compacta y seria para titular, una redonda muy legible para leer y, con cifras tabulares, para que los montos cuadren en columna. Las dos son libres (OFL) y se sirven desde la propia app."
     >
       <div className="grid gap-4 md:grid-cols-3">
         {TIPOGRAFIA.map((t, i) => (
@@ -538,7 +505,7 @@ function Tipografia() {
                 {e.nombre}
                 <span className="block text-micro">{e.token}</span>
               </p>
-              <p className={`${e.clase} truncate`}>Todo bien tendido</p>
+              <p className={`${e.clase} truncate`}>{TAGLINE}</p>
               <p className="text-small text-ink-muted">{e.uso}</p>
             </li>
           ))}
@@ -684,7 +651,7 @@ function MotionDemo() {
             </p>
             <div className="relative h-11 rounded-full bg-surface-2">
               <span
-                className="absolute left-1 top-1 h-9 w-9 rounded-full bg-limon-500 ring-2 ring-primary-edge"
+                className="absolute left-1 top-1 h-9 w-9 rounded-full bg-primary ring-2 ring-primary-edge"
                 aria-hidden
                 style={{
                   transform: on ? "translateX(calc(var(--track, 100%) - 2.25rem - 0.5rem))" : "translateX(0)",
@@ -727,21 +694,21 @@ function Lenguaje() {
     <Section
       id="lenguaje"
       kicker="06 · Lenguaje visual"
-      title="Cuerda, nodos y capas suaves"
-      lead="Trazo monolínea redondeado, textura de cuerda y de nodos, esquinas generosas y sombras en varias capas teñidas de tinta, para que todo se sienta tangible sin ser pesado."
+      title="Anillos, lente y capas suaves"
+      lead="Trazo monolínea redondeado, textura de anillos y de nodos, esquinas generosas y sombras en varias capas teñidas de grafito, para que todo se sienta tangible sin ser pesado."
     >
       <div className="grid gap-4 md:grid-cols-6">
         <Tile className="md:col-span-4">
           <h3 className="text-h3">Íconos</h3>
           <p className="mt-2 text-ink-muted">
-            Trazo de 1,75 px sobre rejilla de 24, terminaciones y uniones redondas, un solo peso. Mismo carácter de la cuerda. El limón se reserva para un nodo por ícono.
+            Trazo de 1,75 px sobre rejilla de 24, terminaciones y uniones redondas, un solo peso. Mismo carácter de los anillos. El naranja se reserva para un punto por ícono, como el punto REC.
           </p>
           <ul className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-5" role="list">
             {ICONOS.map(([Icon, nombre]) => (
               <li key={nombre} className="flex flex-col items-center gap-2 rounded-md border border-line bg-bg px-2 py-4 text-center">
                 <span className="relative">
                   <Icon size={28} strokeWidth={1.75} aria-hidden />
-                  <span className="absolute -bottom-0.5 -right-1 h-2.5 w-2.5 rounded-full bg-limon-500 ring-2 ring-primary-edge" aria-hidden />
+                  <span className="absolute -bottom-0.5 -right-1 h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-primary-edge" aria-hidden />
                 </span>
                 <span className="text-micro font-semibold">{nombre}</span>
               </li>
@@ -750,8 +717,8 @@ function Lenguaje() {
         </Tile>
 
         <div className="grid gap-4 md:col-span-2">
-          <Tile className="patron-cordel" delay={60}>
-            <p className="cifras text-small text-ink-muted">Patrón · cordel</p>
+          <Tile className="patron-anillos" delay={60}>
+            <p className="cifras text-small text-ink-muted">Patrón · anillos</p>
             <p className="mt-16 font-display text-h3">Fondos de marca</p>
           </Tile>
           <Tile className="patron-nodos" delay={120}>
@@ -765,7 +732,7 @@ function Lenguaje() {
           <ul className="mt-4 flex flex-wrap items-end gap-4" role="list">
             {radios.map(([k, px, uso]) => (
               <li key={k} className="w-24 text-center">
-                <div className="h-20 border-2 border-primary-edge bg-limon-300" style={{ borderRadius: `var(--radius-${k})` }} aria-hidden />
+                <div className="h-20 border-2 border-primary-edge bg-naranja-100" style={{ borderRadius: `var(--radius-${k})` }} aria-hidden />
                 <p className="cifras mt-2 text-small font-semibold">{px}</p>
                 <p className="text-micro text-ink-muted">{uso}</p>
               </li>
@@ -842,7 +809,7 @@ function Aplicaciones() {
           <p className="cifras mb-4 self-start text-small text-ink-muted">Avatar para redes</p>
           <img
             src={`${BASE}brand/avatar-1024.png`}
-            alt="Avatar de Piola: la letra p en cuerda blanca con nodo limón sobre fondo tinta"
+            alt="Avatar de Piola: el ojo de dos anillos sobre fondo naranja"
             width={180}
             height={180}
             className="rounded-full shadow-3"
@@ -855,7 +822,7 @@ function Aplicaciones() {
         <Tile className="md:col-span-4 !p-0 overflow-hidden" delay={60}>
           <img
             src={`${BASE}brand/og-1200x630.png`}
-            alt="Imagen para compartir: logotipo de Piola y la frase Todo bien tendido"
+            alt="Imagen para compartir: logotipo de Piola y la frase Todo a la vista"
             width={1200}
             height={630}
             className="block w-full"
@@ -865,24 +832,24 @@ function Aplicaciones() {
 
         <Tile className="md:col-span-3 !p-0 overflow-hidden" delay={0}>
           <p className="cifras px-6 pt-6 text-small text-ink-muted">Encabezado del PDF · el logo es el del instalador</p>
-          <div className="m-6 overflow-hidden rounded-md border border-line bg-white text-tinta-900 shadow-3" style={{ colorScheme: "light" }}>
-            <div className="flex items-center justify-between gap-4 border-b-4 border-limon-500 px-6 py-5">
+          <div className="m-6 overflow-hidden rounded-md border border-line bg-white text-grafito-900 shadow-3" style={{ colorScheme: "light" }}>
+            <div className="flex items-center justify-between gap-4 border-b-4 border-naranja-500 px-6 py-5">
               <div className="flex items-center gap-3">
-                <div className="grid h-12 w-12 place-items-center rounded-md bg-tinta-900 font-display text-lg font-bold text-papel-100" aria-hidden>
+                <div className="grid h-12 w-12 place-items-center rounded-md bg-primary font-display text-lg font-bold text-on-primary" aria-hidden>
                   SA
                 </div>
                 <div>
                   <p className="font-display font-bold leading-tight">Seguridad Andina S.A.C.</p>
-                  <p className="text-micro text-tinta-600">RUC 20123456789 · Av. Javier Prado 1234, San Isidro</p>
+                  <p className="text-micro text-grafito-600">RUC 20123456789 · Av. Javier Prado 1234, San Isidro</p>
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-micro uppercase tracking-widest text-tinta-600">Cotización</p>
+                <p className="text-micro uppercase tracking-widest text-grafito-600">Cotización</p>
                 <p className="cifras font-semibold">COT-2026-0142</p>
               </div>
             </div>
             <div className="px-6 py-5 text-small">
-              <p className="text-tinta-600">Para</p>
+              <p className="text-grafito-600">Para</p>
               <p className="font-semibold">Inversiones Rímac S.A.C.</p>
               <div className="mt-4 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 border-t border-papel-300 pt-3">
                 <span>16 cámaras domo 4 MP</span>
@@ -893,7 +860,7 @@ function Aplicaciones() {
                 <span className="cifras text-right font-semibold">S/ 12 480,00</span>
               </div>
             </div>
-            <p className="border-t border-papel-300 px-6 py-3 text-micro text-tinta-600">Documento generado con Piola · Aceptar o dejar observaciones: escanea el QR</p>
+            <p className="border-t border-papel-300 px-6 py-3 text-micro text-grafito-600">Documento generado con Piola · Aceptar o dejar observaciones: escanea el QR</p>
           </div>
         </Tile>
 
@@ -916,7 +883,6 @@ function Aplicaciones() {
 }
 
 export function Marca() {
-  const { resolved } = useTheme();
   const active = useActiveSection();
   useReveal();
 
@@ -931,14 +897,14 @@ export function Marca() {
         <Hero />
         <Concepto />
         <LogoSection />
-        <ColorSection resolved={resolved} />
+        <ColorSection />
         <Tipografia />
         <Voz />
         <Lenguaje />
         <Aplicaciones />
         <footer className="border-t border-line py-10 text-small text-ink-muted">
           <p>
-            Piola · Guía de marca v0.1 · {year}. Los nombres de empresas, montos y personas en esta guía son ficticios. Antes de lanzar, verifica el nombre y el logo en INDECOPI y confirma dominios y usuarios en redes.
+            Piola · Guía de marca v0.2 · {year}. Los nombres de empresas, montos y personas en esta guía son ficticios. Antes de lanzar, verifica el nombre y el logo en INDECOPI y confirma dominios y usuarios en redes.
           </p>
         </footer>
       </main>

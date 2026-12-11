@@ -2,80 +2,75 @@
    Piola · tokens de marca
    Única fuente de verdad del color, la tipografía, las formas y el movimiento.
    Los componentes usan SOLO los tokens semánticos (bg, text, primary…).
-   Los primitivos (tinta, mar, limón…) viven aquí y en ningún otro lado.
+   Los primitivos (grafito, naranja, ámbar…) viven aquí y en ningún otro lado.
+   Piola es una plataforma de fondos CLAROS: no hay modo oscuro ni fondos oscuros.
    ========================================================================== */
 @import "tailwindcss";
 
 /* ---------- 1. Primitivos ---------- */
 /* "static": Tailwind emite TODOS los tokens aunque ninguna utilidad los use (la guía de marca los muestra). */
 @theme static {
-  /* tinta · verde petróleo profundo: confianza técnica */
-  --color-tinta-950: #061719;
-  --color-tinta-900: #0c2b2d;
-  --color-tinta-800: #153b3e;
-  --color-tinta-700: #214f52;
-  --color-tinta-600: #2f6568;
-  --color-tinta-500: #4a8082;
-  --color-tinta-400: #7ba4a5;
-  --color-tinta-300: #a9c6c5;
-  --color-tinta-200: #cfe0df;
-  --color-tinta-100: #e6f0ef;
+  /* grafito · gris técnico con un punto de azul: texto, trazo y estructura */
+  --color-grafito-950: #101216;
+  --color-grafito-900: #1c1f24;
+  --color-grafito-800: #2a2f36;
+  --color-grafito-700: #3b424b;
+  --color-grafito-600: #4b535d;
+  --color-grafito-500: #6b7480;
+  --color-grafito-400: #8f98a3;
+  --color-grafito-300: #b9bfc7;
+  --color-grafito-200: #d9dce1;
+  --color-grafito-100: #ecedf0;
 
-  /* mar · turquesa de señal: conexión activa */
-  --color-mar-900: #053836;
-  --color-mar-800: #07504f;
-  --color-mar-700: #0a6663;
-  --color-mar-600: #0e7f7b;
-  --color-mar-500: #13a39c;
-  --color-mar-400: #3dc2b8;
-  --color-mar-300: #7bdcd2;
-  --color-mar-200: #b4ede6;
-  --color-mar-100: #ddf8f4;
+  /* naranja · naranja de seguridad: la acción y el ojo de la marca */
+  --color-naranja-900: #4d1c04;
+  --color-naranja-800: #7a2c04;
+  --color-naranja-700: #a63b05;
+  --color-naranja-600: #d54f0a;
+  --color-naranja-500: #ff6a13;
+  --color-naranja-400: #ff8636;
+  --color-naranja-300: #ffa468;
+  --color-naranja-200: #ffc6a0;
+  --color-naranja-100: #ffe9d9;
+  --color-naranja-50: #fff6ef;
 
-  /* limón · amarillo verdoso de chaleco reflectivo: lo que hay que ver */
-  --color-limon-700: #566d00;
-  --color-limon-600: #7e9e00;
-  --color-limon-500: #c8f031;
-  --color-limon-400: #d8f65f;
-  --color-limon-300: #e6fa93;
-  --color-limon-200: #f1fcc4;
-  --color-limon-100: #f8fee3;
+  /* ámbar · luz de piloto: el punto REC y lo que vence pronto */
+  --color-ambar-800: #6b4500;
+  --color-ambar-700: #8a5a00;
+  --color-ambar-600: #c28200;
+  --color-ambar-500: #ffc247;
+  --color-ambar-400: #ffd16b;
+  --color-ambar-300: #ffe09a;
+  --color-ambar-200: #fff0cc;
+  --color-ambar-100: #fff8e3;
 
-  /* papel · blanco cálido de plano impreso */
-  --color-papel-50: #fcfbf7;
-  --color-papel-100: #f6f4ec;
-  --color-papel-200: #ece9dd;
-  --color-papel-300: #dcd8c7;
-  --color-papel-400: #bdb8a3;
-  --color-papel-500: #8e8a75;
-  --color-papel-600: #6b6856;
+  /* papel · blanco cálido de plano impreso: todos los fondos */
+  --color-papel-50: #fdfcfa;
+  --color-papel-100: #f5f4f1;
+  --color-papel-200: #ebe9e4;
+  --color-papel-300: #dcd9d2;
+  --color-papel-400: #c3bfb6;
+  --color-papel-500: #8f8a80;
+  --color-papel-600: #6c675e;
 
-  /* ají · naranja de aviso: algo vence pronto */
-  --color-aji-900: #3b2406;
-  --color-aji-700: #9a4f00;
-  --color-aji-600: #c06a00;
-  --color-aji-500: #e8890c;
-  --color-aji-300: #f7c46b;
-  --color-aji-100: #fdebc9;
-
-  /* coral · rojo cálido: error o peligro (nunca para decorar) */
-  --color-coral-900: #3a1411;
-  --color-coral-700: #a8231b;
-  --color-coral-600: #c8372d;
-  --color-coral-500: #e1594b;
-  --color-coral-300: #ff9d90;
-  --color-coral-100: #fbe0dc;
+  /* rojo · error o peligro (nunca para decorar) */
+  --color-rojo-900: #3d0f0c;
+  --color-rojo-700: #b3261e;
+  --color-rojo-600: #cf3a30;
+  --color-rojo-500: #e1594b;
+  --color-rojo-300: #ff9d90;
+  --color-rojo-100: #fde8e5;
 
   /* selva · verde de listo: terminó bien */
   --color-selva-900: #12331f;
-  --color-selva-700: #1a6b3c;
+  --color-selva-700: #1b6b43;
   --color-selva-600: #218048;
   --color-selva-500: #2fa35e;
   --color-selva-300: #8be0ab;
-  --color-selva-100: #d9f2e2;
+  --color-selva-100: #e0f2e7;
 
-  /* ---------- 2. Tipografía ---------- */
-  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+/* ---------- 2. Tipografía ---------- */
+  --font-display: "Inter Tight Variable", "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --text-micro: 0.75rem;
@@ -102,17 +97,17 @@
   --radius-lg: 24px;
   --radius-xl: 32px;
 
-  /* ---------- 4. Sombras en capas (suaves, teñidas de tinta) ---------- */
-  --shadow-1: 0 1px 1px rgb(6 23 25 / 0.05), 0 1px 3px rgb(6 23 25 / 0.08);
-  --shadow-2: 0 1px 1px rgb(6 23 25 / 0.04), 0 3px 6px rgb(6 23 25 / 0.06),
-    0 10px 20px rgb(6 23 25 / 0.07);
-  --shadow-3: 0 1px 1px rgb(6 23 25 / 0.04), 0 4px 8px rgb(6 23 25 / 0.05),
-    0 12px 24px rgb(6 23 25 / 0.07), 0 28px 56px rgb(6 23 25 / 0.1);
-  --shadow-4: 0 1px 2px rgb(6 23 25 / 0.05), 0 6px 12px rgb(6 23 25 / 0.05),
-    0 18px 36px rgb(6 23 25 / 0.08), 0 40px 80px rgb(6 23 25 / 0.12),
-    0 80px 140px rgb(6 23 25 / 0.1);
-  --shadow-glow: 0 0 0 1px rgb(200 240 49 / 0.55), 0 6px 24px rgb(200 240 49 / 0.3),
-    0 18px 48px rgb(19 163 156 / 0.18);
+    /* ---------- 4. Sombras en capas (suaves, teñidas de grafito) ---------- */
+  --shadow-1: 0 1px 1px rgb(28 31 36 / 0.05), 0 1px 3px rgb(28 31 36 / 0.08);
+  --shadow-2: 0 1px 1px rgb(28 31 36 / 0.04), 0 3px 6px rgb(28 31 36 / 0.06),
+    0 10px 20px rgb(28 31 36 / 0.07);
+  --shadow-3: 0 1px 1px rgb(28 31 36 / 0.04), 0 4px 8px rgb(28 31 36 / 0.05),
+    0 12px 24px rgb(28 31 36 / 0.07), 0 28px 56px rgb(28 31 36 / 0.1);
+  --shadow-4: 0 1px 2px rgb(28 31 36 / 0.05), 0 6px 12px rgb(28 31 36 / 0.05),
+    0 18px 36px rgb(28 31 36 / 0.08), 0 40px 80px rgb(28 31 36 / 0.12),
+    0 80px 140px rgb(28 31 36 / 0.1);
+  --shadow-glow: 0 0 0 1px rgb(255 106 19 / 0.5), 0 6px 24px rgb(255 106 19 / 0.28),
+    0 18px 48px rgb(255 194 71 / 0.3);
 
   /* ---------- 5. Movimiento ---------- */
   --ease-asentar: cubic-bezier(0.16, 1, 0.3, 1); /* entrar: llega rápido y se acomoda */
@@ -126,157 +121,62 @@
   --duration-escena: 700ms;
 }
 
-/* ---------- 6. Semánticos · modo claro (por defecto) ---------- */
-:root,
-[data-theme="light"] {
+/* ---------- 6. Semánticos (solo claro) ---------- */
+:root {
   color-scheme: light;
 
   --bg: var(--color-papel-100);
   --surface: var(--color-papel-50);
   --surface-2: var(--color-papel-200);
-  --surface-inverse: var(--color-tinta-900);
 
-  --text: var(--color-tinta-900);
-  --text-muted: var(--color-tinta-600);
-  --text-inverse: var(--color-papel-100);
+  --text: var(--color-grafito-900);
+  --text-muted: var(--color-grafito-600);
 
   --border: var(--color-papel-300);
   --border-strong: var(--color-papel-600);
 
-  --primary: var(--color-limon-500);
-  --primary-hover: var(--color-limon-400);
-  --primary-edge: var(--color-tinta-900);
-  --on-primary: var(--color-tinta-900);
+  /* El naranja es relleno de botón con texto grafito (5,8:1). Jamás texto sobre fondo claro (2,6:1). */
+  --primary: var(--color-naranja-500);
+  --primary-hover: var(--color-naranja-400);
+  --primary-edge: var(--color-grafito-900);
+  --on-primary: var(--color-grafito-900);
 
-  --accent: var(--color-mar-700);
-  --accent-soft: var(--color-mar-100);
-  --on-accent-soft: var(--color-mar-800);
+  /* Para enlaces y acentos de texto se usa el naranja quemado. */
+  --accent: var(--color-naranja-700);
+  --accent-soft: var(--color-naranja-100);
+  --on-accent-soft: var(--color-naranja-800);
 
-  --focus: var(--color-mar-700);
+  --focus: var(--color-grafito-900);
 
   --success: var(--color-selva-700);
   --success-soft: var(--color-selva-100);
-  --warning: var(--color-aji-700);
-  --warning-soft: var(--color-aji-100);
-  --danger: var(--color-coral-700);
-  --danger-soft: var(--color-coral-100);
+  --warning: var(--color-ambar-700);
+  --warning-soft: var(--color-ambar-200);
+  --danger: var(--color-rojo-700);
+  --danger-soft: var(--color-rojo-100);
 
-  /* degradados con propósito */
-  --gradient-senal: linear-gradient(135deg, var(--color-limon-500) 0%, var(--color-mar-400) 100%); /* algo está conectado o activo */
-  --gradient-marea: linear-gradient(160deg, var(--color-tinta-900) 0%, var(--color-mar-800) 100%); /* superficies de marca, profundidad */
-  --gradient-ocaso: linear-gradient(135deg, var(--color-aji-300) 0%, var(--color-coral-500) 100%); /* algo está por vencer */
-  --gradient-aura: radial-gradient(60% 60% at 30% 30%, rgb(200 240 49 / 0.35), transparent 70%),
-    radial-gradient(55% 55% at 75% 65%, rgb(19 163 156 / 0.28), transparent 70%);
+  /* degradados con propósito, todos claros */
+  --gradient-senal: linear-gradient(135deg, var(--color-naranja-500) 0%, var(--color-ambar-500) 100%); /* algo está activo o grabando */
+  --gradient-calido: linear-gradient(160deg, var(--color-papel-50) 0%, var(--color-naranja-100) 100%); /* superficies de marca con profundidad */
+  --gradient-ocaso: linear-gradient(135deg, var(--color-ambar-300) 0%, var(--color-naranja-400) 100%); /* algo está por vencer */
+  --gradient-aura: radial-gradient(60% 60% at 28% 30%, rgb(255 106 19 / 0.22), transparent 70%),
+    radial-gradient(55% 55% at 78% 62%, rgb(255 194 71 / 0.38), transparent 70%);
 
-  --glass-bg: rgb(252 251 247 / 0.72);
-  --glass-border: rgb(12 43 45 / 0.1);
-  --shadow-edge: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --glass-bg: rgb(253 252 250 / 0.74);
+  --glass-border: rgb(28 31 36 / 0.1);
+  --shadow-edge: inset 0 1px 0 rgb(255 255 255 / 0.8);
 
-  --pattern-cordel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='28' viewBox='0 0 72 28'%3E%3Cpath d='M0 14C12 2 24 2 36 14S60 26 72 14' fill='none' stroke='%230c2b2d' stroke-opacity='.09' stroke-width='1.5'/%3E%3C/svg%3E");
-  --pattern-nodos: radial-gradient(circle at 1px 1px, rgb(12 43 45 / 0.2) 1.1px, transparent 1.4px);
+  --pattern-anillos: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='56' viewBox='0 0 88 56'%3E%3Cg fill='none' stroke='%231c1f24' stroke-opacity='.08' stroke-width='1.5'%3E%3Ccircle cx='32' cy='28' r='17'/%3E%3Ccircle cx='56' cy='28' r='17'/%3E%3C/g%3E%3C/svg%3E");
+  --pattern-nodos: radial-gradient(circle at 1px 1px, rgb(28 31 36 / 0.2) 1.1px, transparent 1.4px);
 }
 
-/* ---------- 7. Semánticos · modo oscuro ---------- */
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg: var(--color-tinta-950);
-  --surface: var(--color-tinta-900);
-  --surface-2: var(--color-tinta-800);
-  --surface-inverse: var(--color-papel-100);
-
-  --text: var(--color-papel-100);
-  --text-muted: var(--color-tinta-300);
-  --text-inverse: var(--color-tinta-900);
-
-  --border: var(--color-tinta-700);
-  --border-strong: var(--color-tinta-400);
-
-  --primary: var(--color-limon-500);
-  --primary-hover: var(--color-limon-400);
-  --primary-edge: var(--color-limon-500);
-  --on-primary: var(--color-tinta-900);
-
-  --accent: var(--color-mar-300);
-  --accent-soft: var(--color-mar-900);
-  --on-accent-soft: var(--color-mar-200);
-
-  --focus: var(--color-limon-400);
-
-  --success: var(--color-selva-300);
-  --success-soft: var(--color-selva-900);
-  --warning: var(--color-aji-300);
-  --warning-soft: var(--color-aji-900);
-  --danger: var(--color-coral-300);
-  --danger-soft: var(--color-coral-900);
-
-  --glass-bg: rgb(12 43 45 / 0.62);
-  --gradient-aura: radial-gradient(60% 60% at 30% 30%, rgb(19 163 156 / 0.3), transparent 70%),
-    radial-gradient(55% 55% at 75% 65%, rgb(200 240 49 / 0.1), transparent 70%);
-  --glass-border: rgb(246 244 236 / 0.12);
-  --shadow-edge: inset 0 1px 0 rgb(246 244 236 / 0.07);
-
-  --shadow-1: 0 1px 1px rgb(0 0 0 / 0.3), 0 1px 3px rgb(0 0 0 / 0.35);
-  --shadow-2: 0 1px 1px rgb(0 0 0 / 0.25), 0 3px 6px rgb(0 0 0 / 0.3), 0 10px 20px rgb(0 0 0 / 0.3);
-  --shadow-3: 0 1px 1px rgb(0 0 0 / 0.25), 0 4px 8px rgb(0 0 0 / 0.28),
-    0 12px 24px rgb(0 0 0 / 0.32), 0 28px 56px rgb(0 0 0 / 0.4);
-  --shadow-4: 0 1px 2px rgb(0 0 0 / 0.25), 0 6px 12px rgb(0 0 0 / 0.28),
-    0 18px 36px rgb(0 0 0 / 0.34), 0 40px 80px rgb(0 0 0 / 0.45), 0 80px 140px rgb(0 0 0 / 0.4);
-
-  --pattern-cordel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='28' viewBox='0 0 72 28'%3E%3Cpath d='M0 14C12 2 24 2 36 14S60 26 72 14' fill='none' stroke='%23f6f4ec' stroke-opacity='.08' stroke-width='1.5'/%3E%3C/svg%3E");
-  --pattern-nodos: radial-gradient(circle at 1px 1px, rgb(246 244 236 / 0.2) 1.1px, transparent 1.4px);
-}
-
-/* Si la persona no eligió tema, seguimos al sistema. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-
-    --bg: var(--color-tinta-950);
-    --surface: var(--color-tinta-900);
-    --surface-2: var(--color-tinta-800);
-    --surface-inverse: var(--color-papel-100);
-    --text: var(--color-papel-100);
-    --text-muted: var(--color-tinta-300);
-    --text-inverse: var(--color-tinta-900);
-    --border: var(--color-tinta-700);
-    --border-strong: var(--color-tinta-400);
-    --primary-edge: var(--color-limon-500);
-    --accent: var(--color-mar-300);
-    --accent-soft: var(--color-mar-900);
-    --on-accent-soft: var(--color-mar-200);
-    --focus: var(--color-limon-400);
-    --success: var(--color-selva-300);
-    --success-soft: var(--color-selva-900);
-    --warning: var(--color-aji-300);
-    --warning-soft: var(--color-aji-900);
-    --danger: var(--color-coral-300);
-    --danger-soft: var(--color-coral-900);
-    --glass-bg: rgb(12 43 45 / 0.62);
-    --gradient-aura: radial-gradient(60% 60% at 30% 30%, rgb(19 163 156 / 0.3), transparent 70%),
-    radial-gradient(55% 55% at 75% 65%, rgb(200 240 49 / 0.1), transparent 70%);
-    --glass-border: rgb(246 244 236 / 0.12);
-    --shadow-edge: inset 0 1px 0 rgb(246 244 236 / 0.07);
-    --shadow-1: 0 1px 1px rgb(0 0 0 / 0.3), 0 1px 3px rgb(0 0 0 / 0.35);
-    --shadow-2: 0 1px 1px rgb(0 0 0 / 0.25), 0 3px 6px rgb(0 0 0 / 0.3), 0 10px 20px rgb(0 0 0 / 0.3);
-    --shadow-3: 0 1px 1px rgb(0 0 0 / 0.25), 0 4px 8px rgb(0 0 0 / 0.28),
-      0 12px 24px rgb(0 0 0 / 0.32), 0 28px 56px rgb(0 0 0 / 0.4);
-    --shadow-4: 0 1px 2px rgb(0 0 0 / 0.25), 0 6px 12px rgb(0 0 0 / 0.28),
-      0 18px 36px rgb(0 0 0 / 0.34), 0 40px 80px rgb(0 0 0 / 0.45), 0 80px 140px rgb(0 0 0 / 0.4);
-    --pattern-cordel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='28' viewBox='0 0 72 28'%3E%3Cpath d='M0 14C12 2 24 2 36 14S60 26 72 14' fill='none' stroke='%23f6f4ec' stroke-opacity='.08' stroke-width='1.5'/%3E%3C/svg%3E");
-    --pattern-nodos: radial-gradient(circle at 1px 1px, rgb(246 244 236 / 0.2) 1.1px, transparent 1.4px);
-  }
-}
-
-/* ---------- 8. Semánticos como utilidades de Tailwind ---------- */
+/* ---------- 7. Semánticos como utilidades de Tailwind ---------- */
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
-  --color-surface-inverse: var(--surface-inverse);
   --color-ink: var(--text);
   --color-ink-muted: var(--text-muted);
-  --color-ink-inverse: var(--text-inverse);
   --color-line: var(--border);
   --color-line-strong: var(--border-strong);
   --color-primary: var(--primary);
@@ -295,7 +195,7 @@
   --color-danger-soft: var(--danger-soft);
 }
 
-/* ---------- 9. Base ---------- */
+/* ---------- 8. Base ---------- */
 @layer base {
   html {
     background: var(--bg);
@@ -352,7 +252,7 @@
   box-shadow: var(--shadow-3), var(--shadow-edge);
 }
 
-.patron-cordel { background-image: var(--pattern-cordel); background-size: 72px 28px; }
+.patron-anillos { background-image: var(--pattern-anillos); background-size: 88px 56px; }
 .patron-nodos { background-image: var(--pattern-nodos); background-size: 22px 22px; }
 
 /* Quien prefiere menos movimiento, lo recibe. */
