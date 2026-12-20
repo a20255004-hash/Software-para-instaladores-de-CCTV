@@ -75,3 +75,28 @@ export function Vacio({ icono: I, titulo, texto, children }: { icono: LucideIcon
     </div>
   );
 }
+
+export const CAMPO = "mt-1 min-h-11 w-full rounded-md border border-line-strong bg-surface px-3 text-base";
+
+/** Filtros como botones de alternancia (un solo valor activo). */
+export function Filtros<T extends string>({ opciones, valor, onCambio, etiqueta }: { opciones: { v: T; t: string; n?: number }[]; valor: T; onCambio: (v: T) => void; etiqueta: string }) {
+  return (
+    <div role="group" aria-label={etiqueta} className="flex flex-wrap gap-2">
+      {opciones.map((o) => (
+        <button
+          key={o.v}
+          type="button"
+          aria-pressed={valor === o.v}
+          onClick={() => onCambio(o.v)}
+          className={`tap inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-small font-semibold transition-colors ${valor === o.v ? "border-primary-edge bg-primary text-on-primary" : "border-line-strong bg-surface text-ink hover:bg-surface-2"}`}
+        >
+          {o.t}
+          {o.n !== undefined && <span className="cifras text-micro">{o.n}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Enlace de WhatsApp con el mensaje ya escrito. */
+export const wa = (telefono: string, texto: string): string => `https://wa.me/51${telefono.replace(/\s/g, "")}?text=${encodeURIComponent(texto)}`;

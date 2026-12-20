@@ -149,14 +149,14 @@ export function OrdenDetalle() {
             </div>
           </Tarjeta>
           <Tarjeta retraso={120} className="!border-line-strong">
-            {siguiente ? (
+            {o.estado === "por_firmar" || o.estado === "cerrada" ? (
+              <Link to={`/app/actas/${o.id}`} className="btn btn-primary w-full"><FileSignature size={18} aria-hidden />{o.estado === "por_firmar" ? "Abrir el acta y pedir firma" : "Ver el acta firmada"}</Link>
+            ) : siguiente ? (
               <button type="button" className="btn btn-primary w-full" onClick={() => { cambiarEstado(o.id, siguiente); avisar(`Orden ${o.codigo}: ${ESTADO_ORDEN[siguiente].texto.toLowerCase()}.`); }}>
                 {siguiente === "por_firmar" ? <FileSignature size={18} aria-hidden /> : null}
                 {textoAvance[o.estado]}
               </button>
-            ) : (
-              <p className="flex items-center gap-2 font-semibold text-success"><Check size={18} aria-hidden />Orden cerrada con acta</p>
-            )}
+            ) : null}
             <p className="mt-3 text-micro text-ink-muted">El acta de entrega se firma con el dedo en el celular del cliente y sale en PDF con tu marca.</p>
           </Tarjeta>
         </aside>

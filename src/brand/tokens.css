@@ -162,6 +162,16 @@
   --gradient-aura: radial-gradient(60% 60% at 28% 30%, rgb(255 106 19 / 0.22), transparent 70%),
     radial-gradient(55% 55% at 78% 62%, rgb(255 194 71 / 0.38), transparent 70%);
 
+  /* fondo de página: degradado claro y vivo (calidez naranja arriba, pizarra fría abajo). Los dos extremos se validan en contrast.ts */
+  --bg-calido: #ffe4cf;
+  --bg-frio: #dfe6f2;
+  --gradient-fondo:
+    radial-gradient(62% 52% at 4% 0%, rgb(255 190 140 / 0.62), transparent 62%),
+    radial-gradient(52% 46% at 98% 6%, rgb(255 214 120 / 0.5), transparent 64%),
+    radial-gradient(70% 58% at 96% 100%, rgb(176 196 232 / 0.7), transparent 66%),
+    radial-gradient(60% 50% at 0% 100%, rgb(255 214 190 / 0.45), transparent 66%),
+    linear-gradient(160deg, #fff9f3 0%, #f8f5f2 46%, #eaeff7 100%);
+
   --glass-bg: rgb(253 252 250 / 0.74);
   --glass-border: rgb(28 31 36 / 0.1);
   --shadow-edge: inset 0 1px 0 rgb(255 255 255 / 0.8);
@@ -205,6 +215,24 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-behavior: smooth;
+  }
+  /* El degradado vive en una capa fija y respira muy despacio (se detiene con «reducir movimiento»). */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--gradient-fondo);
+    background-size: 135% 135%;
+    animation: fondo-respira 32s var(--ease-mover) infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes fondo-respira {
+    from { background-position: 0% 0%; }
+    to { background-position: 100% 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body::before { animation: none; background-size: 100% 100%; }
   }
   body {
     margin: 0;

@@ -2,7 +2,7 @@ import { useId, useMemo, useState } from "react";
 import { Download, HardDrive, Link2, Minus, Plus, Send, Trash2 } from "lucide-react";
 import { useStore } from "../../app/store";
 import { Chip, PageHeader, Tarjeta } from "../../app/ui";
-import { CATALOGO, CLIENTES } from "../../data/demo";
+import { CLIENTES } from "../../data/demo";
 import { almacenamientoTB, FACTOR_GRABACION, pen, precioConMargen, totales, type Grabacion } from "../../domain/money";
 
 interface Linea {
@@ -41,7 +41,7 @@ function Cantidad({ valor, onChange, nombre }: { valor: number; onChange: (n: nu
 }
 
 export function Cotizador() {
-  const { rol, avisar } = useStore();
+  const { rol, avisar, catalogo: CATALOGO } = useStore();
   const verCostos = rol === "dueno";
   const [sitioKey, setSitioKey] = useState("c1|s1");
   const [lineas, setLineas] = useState<Linea[]>(INICIAL);

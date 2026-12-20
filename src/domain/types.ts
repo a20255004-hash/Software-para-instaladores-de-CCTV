@@ -58,3 +58,55 @@ export interface ItemCatalogo {
   costo: number;
   margen: number; // % sobre el precio
 }
+
+export interface Equipo {
+  id: string;
+  clienteId: string;
+  sitioId: string;
+  sistema: Sistema;
+  tipo: string;
+  marca: string;
+  modelo: string;
+  cantidad: number;
+  serie: string; // primera serie; el resto se ve en el detalle
+  instalado: string; // ISO
+  garantiaVence: string; // ISO
+}
+
+export interface Acta {
+  id: string;
+  ordenId: string;
+  fecha: string; // ISO
+  firmada: boolean;
+  recibidoPor?: string;
+  dni?: string;
+  firma?: string; // imagen PNG del trazo (data URL)
+}
+
+export interface Contrato {
+  id: string;
+  clienteId: string;
+  sitioId: string;
+  nombre: string;
+  cuota: number; // mensual, sin IGV
+  cadaMeses: number; // frecuencia de las visitas
+  proxVisita: string; // ISO
+  alcance: string[];
+  ordenesHasta?: string; // ISO: hasta cuándo ya están programadas las órdenes
+}
+
+export interface Cuota {
+  id: string;
+  contratoId?: string;
+  clienteId: string;
+  concepto: string;
+  monto: number; // sin IGV
+  vence: string; // ISO
+  pagada: boolean;
+}
+
+export interface ItemKit {
+  id: string;
+  titulo: string;
+  detalle: string;
+}

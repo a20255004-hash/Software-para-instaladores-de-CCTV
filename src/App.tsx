@@ -7,7 +7,13 @@ import { Clientes } from "./routes/app/Clientes";
 import { Cotizador } from "./routes/app/Cotizador";
 import { Inicio } from "./routes/app/Inicio";
 import { Ordenes, OrdenDetalle } from "./routes/app/Ordenes";
-import { Mas, Proximamente } from "./routes/app/Otros";
+import { Mas } from "./routes/app/Otros";
+import { Actas, ActaDetalle } from "./routes/app/Actas";
+import { Catalogo } from "./routes/app/Catalogo";
+import { Cobranza } from "./routes/app/Cobranza";
+import { Contratos } from "./routes/app/Contratos";
+import { Equipos } from "./routes/app/Equipos";
+import { KitLey } from "./routes/app/KitLey";
 
 export function App() {
   return (
@@ -21,7 +27,13 @@ export function App() {
           <Route path="ordenes/:id" element={<OrdenDetalle />} />
           <Route path="cotizador" element={<Cotizador />} />
           <Route path="clientes" element={<Clientes />} />
-          <Route path="p/:slug" element={<Proximamente />} />
+          <Route path="catalogo" element={<Catalogo />} />
+          <Route path="actas" element={<Actas />} />
+          <Route path="actas/:ordenId" element={<ActaDetalle />} />
+          <Route path="equipos" element={<Equipos />} />
+          <Route path="contratos" element={<Contratos />} />
+          <Route path="cobranza" element={<Cobranza />} />
+          <Route path="kit-ley" element={<KitLey />} />
           <Route path="mas" element={<Mas />} />
         </Route>
         {/* Hasta que exista la landing (H8), la raíz lleva a la plataforma de demostración. */}

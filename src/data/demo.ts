@@ -1,5 +1,5 @@
 /** Datos ficticios de demostración: Seguridad Andina S.A.C. y sus clientes. Nada aquí es real. */
-import type { Cliente, ItemCatalogo, Orden } from "../domain/types";
+import type { Acta, Cliente, Contrato, Cuota, Equipo, ItemCatalogo, ItemKit, Orden } from "../domain/types";
 
 export const EMPRESA = { nombre: "Seguridad Andina S.A.C.", ruc: "20123456789", ciudad: "Lima" };
 
@@ -88,3 +88,57 @@ export const MESES = [
 export const HOY = new Date("2026-12-12T12:00:00-05:00");
 export const diasHasta = (iso: string): number => Math.round((new Date(`${iso}T12:00:00-05:00`).getTime() - HOY.getTime()) / 86_400_000);
 export const fechaLarga = (d: Date): string => new Intl.DateTimeFormat("es-PE", { weekday: "long", day: "numeric", month: "long" }).format(d);
+
+export const sumarMeses = (iso: string, n: number): string => {
+  const d = new Date(`${iso}T12:00:00-05:00`);
+  d.setMonth(d.getMonth() + n);
+  return d.toISOString().slice(0, 10);
+};
+export const fechaCorta = (iso: string): string => new Intl.DateTimeFormat("es-PE", { day: "numeric", month: "short", year: "numeric" }).format(new Date(`${iso}T12:00:00-05:00`)).replace(".", "");
+
+export const EQUIPOS: Equipo[] = [
+  { id: "e1", clienteId: "c1", sitioId: "s1", sistema: "cctv", tipo: "Cámara domo IP 4 MP", marca: "Hikvision", modelo: "DS-2CD2143G2-I", cantidad: 16, serie: "K12345678", instalado: "2026-01-08", garantiaVence: "2027-01-08" },
+  { id: "e2", clienteId: "c1", sitioId: "s1", sistema: "cctv", tipo: "Grabador NVR 16 canales PoE", marca: "Hikvision", modelo: "DS-7616NI-Q2/16P", cantidad: 1, serie: "NVR8812004", instalado: "2026-01-08", garantiaVence: "2027-01-08" },
+  { id: "e3", clienteId: "c1", sitioId: "s1", sistema: "accesos", tipo: "Lector facial con control de puerta", marca: "ZKTeco", modelo: "SpeedFace-V5L", cantidad: 2, serie: "ZK-7730912", instalado: "2026-01-10", garantiaVence: "2027-01-10" },
+  { id: "e4", clienteId: "c1", sitioId: "s2", sistema: "alarma", tipo: "Panel de alarma 8 zonas", marca: "DSC", modelo: "PowerSeries Neo", cantidad: 1, serie: "DSC-2209981", instalado: "2026-06-20", garantiaVence: "2027-06-20" },
+  { id: "e5", clienteId: "c2", sitioId: "s3", sistema: "cctv", tipo: "Cámara bala IP 4 MP exterior", marca: "Dahua", modelo: "IPC-HFW2441S-S", cantidad: 6, serie: "DH-4C0A111", instalado: "2025-12-30", garantiaVence: "2026-12-30" },
+  { id: "e6", clienteId: "c2", sitioId: "s3", sistema: "alarma", tipo: "Sirena y sensores perimetrales", marca: "DSC", modelo: "PG9901", cantidad: 5, serie: "DSC-5530021", instalado: "2025-12-30", garantiaVence: "2026-12-30" },
+  { id: "e7", clienteId: "c3", sitioId: "s4", sistema: "cctv", tipo: "Cámara domo IP 4 MP", marca: "Dahua", modelo: "IPC-HDBW2441E-S", cantidad: 24, serie: "DH-9A22001", instalado: "2026-03-15", garantiaVence: "2027-03-15" },
+  { id: "e8", clienteId: "c3", sitioId: "s4", sistema: "accesos", tipo: "Control de acceso biométrico", marca: "ZKTeco", modelo: "InBio460", cantidad: 3, serie: "ZK-4410233", instalado: "2026-03-18", garantiaVence: "2027-03-18" },
+  { id: "e9", clienteId: "c4", sitioId: "s5", sistema: "cctv", tipo: "Cámara domo IP 4 MP", marca: "Hikvision", modelo: "DS-2CD2143G2-I", cantidad: 4, serie: "K98123450", instalado: "2026-01-19", garantiaVence: "2027-01-19" },
+  { id: "e10", clienteId: "c4", sitioId: "s5", sistema: "alarma", tipo: "Panel de alarma con comunicador", marca: "DSC", modelo: "PowerSeries Neo", cantidad: 1, serie: "DSC-2210044", instalado: "2026-01-19", garantiaVence: "2027-01-19" },
+  { id: "e11", clienteId: "c5", sitioId: "s6", sistema: "cctv", tipo: "Cámara bala IP 4 MP exterior", marca: "Hikvision", modelo: "DS-2CD2043G2-I", cantidad: 32, serie: "K55001220", instalado: "2026-09-02", garantiaVence: "2027-09-02" },
+  { id: "e12", clienteId: "c5", sitioId: "s6", sistema: "accesos", tipo: "Barrera vehicular con lector", marca: "Nice", modelo: "WIDEL-RFID", cantidad: 2, serie: "NC-300811", instalado: "2026-09-04", garantiaVence: "2027-09-04" },
+];
+
+export const ACTAS: Acta[] = [
+  { id: "a1", ordenId: "o5", fecha: "2026-12-11", firmada: false },
+  { id: "a2", ordenId: "o6", fecha: "2026-12-11", firmada: true, recibidoPor: "Marisol Quiroz (administradora)", dni: "40123987" },
+];
+
+export const CONTRATOS: Contrato[] = [
+  { id: "ct1", clienteId: "c5", sitioId: "s6", nombre: "Mantenimiento mensual · 32 cámaras y barrera", cuota: 1800, cadaMeses: 1, proxVisita: "2026-12-18", alcance: ["Limpieza de lentes y carcasas", "Prueba de grabación y discos", "Revisión de barrera y lectores", "Reporte mensual al administrador"], ordenesHasta: "2027-03-18" },
+  { id: "ct2", clienteId: "c3", sitioId: "s4", nombre: "Mantenimiento trimestral · campus principal", cuota: 1200, cadaMeses: 3, proxVisita: "2027-01-12", alcance: ["Limpieza y ajuste de cámaras", "Actualización de firmware", "Prueba de lectores y horarios", "Informe al director"] },
+  { id: "ct3", clienteId: "c4", sitioId: "s5", nombre: "Mantenimiento trimestral · consultorio", cuota: 450, cadaMeses: 3, proxVisita: "2026-12-12", alcance: ["Limpieza de lentes", "Prueba del panel de alarma", "Revisión de baterías"], ordenesHasta: "2027-12-12" },
+  { id: "ct4", clienteId: "c1", sitioId: "s2", nombre: "Mantenimiento semestral · alarma y sirenas", cuota: 380, cadaMeses: 6, proxVisita: "2027-06-11", alcance: ["Prueba de sensores y sirenas", "Cambio de baterías si corresponde", "Revisión del comunicador"] },
+];
+
+export const CUOTAS: Cuota[] = [
+  { id: "q1", contratoId: "ct1", clienteId: "c5", concepto: "Mantenimiento · noviembre", monto: 1800, vence: "2026-11-10", pagada: false },
+  { id: "q2", contratoId: "ct1", clienteId: "c5", concepto: "Mantenimiento · diciembre", monto: 1800, vence: "2026-12-20", pagada: false },
+  { id: "q3", contratoId: "ct2", clienteId: "c3", concepto: "Mantenimiento · noviembre", monto: 1200, vence: "2026-11-30", pagada: false },
+  { id: "q4", contratoId: "ct2", clienteId: "c3", concepto: "Mantenimiento · diciembre", monto: 1200, vence: "2026-12-30", pagada: false },
+  { id: "q5", contratoId: "ct3", clienteId: "c4", concepto: "Mantenimiento · diciembre", monto: 450, vence: "2026-12-15", pagada: false },
+  { id: "q6", contratoId: "ct3", clienteId: "c4", concepto: "Mantenimiento · noviembre", monto: 450, vence: "2026-11-15", pagada: true },
+  { id: "q7", contratoId: "ct4", clienteId: "c1", concepto: "Mantenimiento · diciembre", monto: 380, vence: "2026-12-05", pagada: true },
+  { id: "q8", clienteId: "c2", concepto: "Saldo de instalación OT-0484", monto: 2150, vence: "2026-12-05", pagada: false },
+];
+
+export const ITEMS_KIT: ItemKit[] = [
+  { id: "k1", titulo: "Responsable y encargados identificados", detalle: "Quién decide sobre las imágenes y quién las maneja." },
+  { id: "k2", titulo: "Carteles de zona videovigilada colocados", detalle: "Visibles antes de entrar al área grabada." },
+  { id: "k3", titulo: "Política de privacidad de videovigilancia entregada", detalle: "Finalidad, plazo de conservación y derechos de las personas." },
+  { id: "k4", titulo: "Registro de retención y eliminación al día", detalle: "Cuándo se borran las grabaciones y quién lo verifica." },
+  { id: "k5", titulo: "Procedimiento para derechos ARCO publicado", detalle: "Cómo pedir acceso, rectificación, cancelación u oposición." },
+  { id: "k6", titulo: "Revisión anual con un abogado en datos personales", detalle: "Las plantillas son referenciales: las debe validar un especialista." },
+];

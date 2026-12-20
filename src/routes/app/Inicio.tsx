@@ -98,9 +98,11 @@ function HoyOficina() {
 }
 
 function Oficina() {
-  const { rol } = useStore();
+  const { rol, porCobrar, vencido, cuotas, kit } = useStore();
+  const nVencidas = cuotas.filter((q) => !q.pagada && diasHasta(q.vence) < 0).length;
+  const proximas = cuotas.filter((q) => !q.pagada && diasHasta(q.vence) >= 0 && diasHasta(q.vence) <= 14);
   const garantias = sitios.filter((s) => s.garantiaVence).map((s) => ({ ...s, dias: diasHasta(s.garantiaVence!) })).filter((s) => s.dias <= 60).sort((a, b) => a.dias - b.dias);
-  const alDia = sitios.filter((s) => s.kitLey?.estado === "al_dia").length;
+  const alDia = sitios.filter((s) => (kit[s.id]?.length ?? 0) === 6).length;
   return (
     <>
       <Tarjeta className="md:col-span-12 !border-primary-edge !bg-gradient-to-br from-primary to-ambar-500 !text-on-primary" retraso={0}>
@@ -145,7 +147,7 @@ function Oficina() {
             </li>
           ))}
         </ul>
-        <Link to="/app/p/equipos" className="tap mt-3 inline-flex min-h-11 items-center text-small font-semibold text-accent underline underline-offset-4">Ofrecer mantenimiento</Link>
+        <Link to="/app/equipos" className="tap mt-3 inline-flex min-h-11 items-center text-small font-semibold text-accent underline underline-offset-4">Ofrecer mantenimiento</Link>
       </Tarjeta>
 
       <Tarjeta className="md:col-span-4" retraso={120} aria-labelledby="cob-t">
@@ -153,12 +155,13 @@ function Oficina() {
           <h2 id="cob-t" className="text-small font-semibold text-ink-muted">Cobranza</h2>
           <Receipt size={18} className="text-ink-muted" aria-hidden />
         </div>
-        <p className="cifras mt-1 whitespace-nowrap text-h2 font-bold leading-none">{pen0(6_840)}</p>
-        <p className="mt-1 text-small text-ink-muted">por cobrar este mes</p>
+        <p className="cifras mt-1 whitespace-nowrap text-h2 font-bold leading-none">{pen0(porCobrar)}</p>
+        <p className="mt-1 text-small text-ink-muted">por cobrar (sin IGV)</p>
         <div className="mt-4 space-y-2 text-small">
-          <p className="flex items-center justify-between rounded-md bg-danger-soft px-3 py-2 text-danger"><span>2 cuotas vencidas</span><span className="cifras whitespace-nowrap font-bold">{pen(2_400)}</span></p>
-          <p className="flex items-center justify-between rounded-md bg-surface-2 px-3 py-2"><span>4 por vencer en 7 días</span><span className="cifras whitespace-nowrap font-bold">{pen(4_440)}</span></p>
+          <p className="flex items-center justify-between rounded-md bg-danger-soft px-3 py-2 text-danger"><span>{nVencidas} {nVencidas === 1 ? "cuota vencida" : "cuotas vencidas"}</span><span className="cifras whitespace-nowrap font-bold">{pen(vencido)}</span></p>
+          <p className="flex items-center justify-between rounded-md bg-surface-2 px-3 py-2"><span>{proximas.length} por vencer en 14 días</span><span className="cifras whitespace-nowrap font-bold">{pen(proximas.reduce((n, q) => n + q.monto, 0))}</span></p>
         </div>
+        <Link to="/app/cobranza" className="tap mt-3 inline-flex min-h-11 items-center text-small font-semibold text-accent underline underline-offset-4">Ir a cobranza</Link>
       </Tarjeta>
 
       <Tarjeta className="md:col-span-4" retraso={180} aria-labelledby="ley-t">
@@ -169,7 +172,8 @@ function Oficina() {
         <p className="cifras mt-1 whitespace-nowrap text-h2 font-bold leading-none">{alDia} de {sitios.length}</p>
         <p className="mb-3 mt-1 text-small text-ink-muted">sitios con el kit al día</p>
         <Progreso valor={(alDia / sitios.length) * 100} etiqueta="Sitios con el kit al día" />
-        <p className="mt-3 text-micro text-ink-muted">Las plantillas son referenciales: que las revise un abogado en protección de datos personales. Piola ayuda a organizar, no certifica cumplimiento.</p>
+        <Link to="/app/kit-ley" className="tap mt-2 inline-flex min-h-11 items-center text-small font-semibold text-accent underline underline-offset-4">Abrir el kit</Link>
+        <p className="text-micro text-ink-muted">Las plantillas son referenciales: que las revise un abogado en protección de datos personales. Piola ayuda a organizar, no certifica cumplimiento.</p>
       </Tarjeta>
     </>
   );

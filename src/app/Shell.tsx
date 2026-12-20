@@ -26,12 +26,12 @@ export const DESTINOS: Destino[] = [
   { a: "/app/ordenes", texto: "Órdenes", Icono: ClipboardCheck, roles: TODOS, movil: true },
   { a: "/app/cotizador", texto: "Cotizar", Icono: Calculator, roles: OFICINA, movil: true },
   { a: "/app/clientes", texto: "Clientes y sitios", Icono: Users, roles: OFICINA, movil: true },
-  { a: "/app/p/catalogo", texto: "Catálogo", Icono: Package, roles: OFICINA },
-  { a: "/app/p/actas", texto: "Actas de entrega", Icono: FileSignature, roles: TODOS },
-  { a: "/app/p/equipos", texto: "Equipos y garantías", Icono: Boxes, roles: TODOS },
-  { a: "/app/p/contratos", texto: "Contratos", Icono: CalendarClock, roles: OFICINA },
-  { a: "/app/p/cobranza", texto: "Cobranza", Icono: Receipt, roles: OFICINA },
-  { a: "/app/p/kit-ley", texto: "Kit Ley 29733", Icono: ShieldCheck, roles: OFICINA },
+  { a: "/app/catalogo", texto: "Catálogo", Icono: Package, roles: OFICINA },
+  { a: "/app/actas", texto: "Actas de entrega", Icono: FileSignature, roles: TODOS },
+  { a: "/app/equipos", texto: "Equipos y garantías", Icono: Boxes, roles: TODOS },
+  { a: "/app/contratos", texto: "Contratos", Icono: CalendarClock, roles: OFICINA },
+  { a: "/app/cobranza", texto: "Cobranza", Icono: Receipt, roles: OFICINA },
+  { a: "/app/kit-ley", texto: "Kit Ley 29733", Icono: ShieldCheck, roles: OFICINA },
 ];
 
 export function SelectorRol({ compacto = false }: { compacto?: boolean }) {
@@ -86,7 +86,7 @@ export function Shell() {
   useReveal();
   const visibles = DESTINOS.filter((d) => d.roles.includes(rol));
   const movil = visibles.filter((d) => d.movil);
-  if (rol === "tecnico") movil.push({ a: "/app/p/equipos", texto: "Equipos", Icono: Boxes, roles: TODOS });
+  if (rol === "tecnico") movil.push({ a: "/app/equipos", texto: "Equipos", Icono: Boxes, roles: TODOS });
 
   return (
     <div className="min-h-dvh">
